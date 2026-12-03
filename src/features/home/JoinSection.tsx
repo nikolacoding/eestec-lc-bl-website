@@ -25,12 +25,9 @@ export function JoinSection({
         className="rounded-lg border border-black/10 dark:border-white/10 bg-white/80 dark:bg-[#121215]/90 p-8 sm:p-12 flex flex-col gap-6 md:flex-row md:items-center md:justify-between"
       >
         <div className="max-w-xl">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0A0A0B] dark:text-white [text-wrap:balance]">
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0A0A0B] dark:text-white [text-wrap:balance]">
             {title}
-          </h2>
-          <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-            {description}
-          </p>
+          </h1>
         </div>
 
         <div className="shrink-0">
