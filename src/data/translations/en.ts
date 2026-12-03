@@ -1,6 +1,6 @@
 import { CONTACT_INFO } from '../../config';
 import { TranslationContent } from '../../types';
-
+const currentYear: number = new Date().getFullYear();
 export const en: TranslationContent = {
   nav: {
     about: 'About Us',
@@ -35,13 +35,13 @@ export const en: TranslationContent = {
     heroImageAlt:
       'Banja Luka cityscape featuring Kastel Fortress and the Vrbas River',
     stats: {
-      yearsValue: 20,
-      yearsSuffix: '+',
+      yearsValue: currentYear-2004,
+      yearsSuffix: ' ',
       yearsLabel: 'years of existence',
-      membersValue: 140,
+      membersValue: 100,
       membersSuffix: '+',
       membersLabel: 'association members',
-      eventsValue: 55,
+      eventsValue: 50,
       eventsSuffix: '+',
       eventsLabel: 'organized events',
     },
