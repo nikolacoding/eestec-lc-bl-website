@@ -1,6 +1,16 @@
 import { CONTACT_INFO } from '../../config';
 import { TranslationContent } from '../../types';
-
+const currentYear: number = new Date().getFullYear();
+const vr=currentYear-2004;
+let sufiks: string;
+if([2, 3, 4].includes(vr % 10))
+{
+  sufiks="godine postojanja";
+}
+else
+{
+  sufiks="godina postojanja";
+}
 export const sr: TranslationContent = {
   nav: {
     about: 'O nama',
@@ -34,13 +44,13 @@ export const sr: TranslationContent = {
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
     heroImageAlt: 'Panorama Banjaluke sa tvrđavom Kastel i rijekom Vrbas',
     stats: {
-      yearsValue: 20,
-      yearsSuffix: '+',
-      yearsLabel: 'godina postojanja',
-      membersValue: 140,
+      yearsValue: vr,
+      yearsSuffix: ' ',
+      yearsLabel: sufiks,
+      membersValue: 100,
       membersSuffix: '+',
       membersLabel: 'članova udruženja',
-      eventsValue: 55,
+      eventsValue: 50,
       eventsSuffix: '+',
       eventsLabel: 'organizovanih događaja',
     },
