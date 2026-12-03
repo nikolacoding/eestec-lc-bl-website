@@ -33,7 +33,7 @@ export const en: TranslationContent = {
     heroSubtitle:
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
     heroImageAlt:
-      'Banja Luka cityscape featuring Kastel Fortress and the Vrbas River',
+      'son',
     stats: {
       yearsValue: currentYear-2004,
       yearsSuffix: ' ',
