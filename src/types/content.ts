@@ -1,0 +1,106 @@
+export type ActivityId =
+  | 'workshops'
+  | 'soft-skills'
+  | 'international-events'
+  | 'travel';
+
+export interface ActivityItem {
+  id: ActivityId;
+  title: string;
+  description: string;
+}
+
+export type SocialPlatform = 'instagram' | 'facebook' | 'linkedin';
+
+export interface SocialLink {
+  id: SocialPlatform;
+  label: string;
+  href: string;
+}
+
+export interface HomeStatItem {
+  id: string;
+  value: number;
+  suffix: string;
+  label: string;
+}
+
+export interface TranslationContent {
+  nav: {
+    about: string;
+    news: string;
+    team: string;
+    contact: string;
+  };
+  header: {
+    homeAria: string;
+    themeToLight: string;
+    themeToDark: string;
+    menuOpen: string;
+    menuClose: string;
+  };
+  footer: {
+    contactLabel: string;
+    socialLabel: string;
+    copyright: string;
+    affiliation: string;
+    address: string;
+  };
+  home: {
+    kicker: string;
+    heroTitle: {
+      line1: string;
+      line2: string;
+      line3: string;
+    };
+    heroSubtitle: string;
+    heroImageAlt: string;
+    stats: {
+      yearsValue: number;
+      yearsSuffix: string;
+      yearsLabel: string;
+      membersValue: number;
+      membersSuffix: string;
+      membersLabel: string;
+      eventsValue: number;
+      eventsSuffix: string;
+      eventsLabel: string;
+    };
+    joinTitle: string;
+    joinDescription: string;
+    joinCta: string;
+  };
+  about: {
+    title: string;
+    imageAlt: string;
+    introParagraph1: string;
+    introParagraph2: string;
+    activitiesTitle: string;
+    activitiesSubtitle: string;
+    activities: ActivityItem[];
+    missionTitle: string;
+    missionParagraph1: string;
+    missionParagraph2: string;
+  };
+  news: {
+    title: string;
+  };
+  team: {
+    boardTitle: string;
+    boardSubtitle: string;
+    supervisoryTitle: string;
+    supervisoryDescription: string;
+    photoPlaceholderLabel: string;
+  };
+  contact: {
+    title: string;
+    subtitle: string;
+    detailsTitle: string;
+    emailLabel: string;
+    copyEmailAria: string;
+    copiedLabel: string;
+    addressLabel: string;
+    socialCardTitle: string;
+    socialCardDescription: string;
+  };
+}
