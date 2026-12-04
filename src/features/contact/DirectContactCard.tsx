@@ -81,6 +81,14 @@ export function DirectContactCard({
               <p className="text-[11px] sm:text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
                 {addressLabel}
               </p>
+                <a
+                  href={"https://maps.app.goo.gl/6d8jiSHWRbvbU2kR8"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-0.5 inline-block text-xs sm:text-base font-medium text-[#0A0A0B] dark:text-white hover:text-[#DC2626] dark:hover:text-[#DC2626] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
+                >
+                  {address}
+                </a>
               <p className="mt-0.5 text-xs sm:text-base font-medium text-[#0A0A0B] dark:text-white">
                 {address}
               </p>
