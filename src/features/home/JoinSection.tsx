@@ -28,9 +28,6 @@ export function JoinSection({
           <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0A0A0B] dark:text-white [text-wrap:balance]">
             {title}
           </h2>
-          <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-            {description}
-          </p>
         </div>
 
         <div className="shrink-0">
