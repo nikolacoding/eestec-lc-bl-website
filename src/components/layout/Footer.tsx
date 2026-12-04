@@ -52,7 +52,12 @@ export function Footer({ language }: FooterProps) {
             {t.copyright}
           </p>
           <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] sm:text-right">
-            {t.affiliation}
+            Part of{' '}
+            <a
+              href="https://eestec.net"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-black/25 dark:decoration-white/25 underline-offset-2 hover:text-[#DC2626] hover:decoration-[#DC2626] dark:hover:text-[#DC2626] dark:hover:decoration-[#DC2626] transition-colors"> EESTEC International </a>
           </p>
         </div>
       </div>
