@@ -26,10 +26,6 @@ export function SocialChannelsCard({
       <h2 className="font-display text-lg font-semibold text-[#0A0A0B] dark:text-white">
         {title}
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-        {description}
-      </p>
-
       <div className="mt-6 flex flex-col divide-y divide-black/10 dark:divide-white/10 border-t border-black/10 dark:border-white/10">
         {SOCIAL_LINKS.map((social) => (
           <a
