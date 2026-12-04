@@ -89,9 +89,6 @@ export function DirectContactCard({
                 >
                   {address}
                 </a>
-              <p className="mt-0.5 text-xs sm:text-base font-medium text-[#0A0A0B] dark:text-white">
-                {address}
-              </p>
             </div>
           </div>
         </div>
