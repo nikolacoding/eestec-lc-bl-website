@@ -45,7 +45,7 @@ export const en: TranslationContent = {
       eventsSuffix: '+',
       eventsLabel: 'organized events',
     },
-    joinTitle: 'Join us',
+    joinTitle: 'Studying in Banjaluka? Join us!',
     joinDescription:
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
     joinCta: 'Contact us',
