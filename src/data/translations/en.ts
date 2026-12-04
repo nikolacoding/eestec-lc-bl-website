@@ -99,10 +99,25 @@ export const en: TranslationContent = {
   team: {
     boardTitle: 'Meet the Board',
     boardSubtitle:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.',
-    supervisoryTitle: 'Supervisory Board',
-    supervisoryDescription: 'They assist and advise the current executive board',
+      'The executive leadership, team coordinators, and supervisory board guiding EESTEC LC Banja Luka.',
+    executiveTitle: '01. Executive Leadership',
+    executiveSubtitle:
+      'Chairperson, Treasurer, and Contact Person responsible for representation and committee strategy.',
+    coordinatorsTitle: 'Team Coordinators',
+    coordinatorsSubtitle:
+      'Coordinators leading our operational teams — Design, HR, IT, PR, and FR.',
+    supervisoryTitle: 'Supervisors',
+    supervisoryDescription: 'They assist and advise the current executive board.',
+    supervisorRole: 'Supervisor',
+    vacantPositionLabel: 'Currently vacant',
+    vacantPositionNote: 'Position currently open',
+    copyEmailAria: 'Copy email address',
+    copiedLabel: 'Copied',
     photoPlaceholderLabel: 'Member photo',
+    backToBoardLabel: 'Back',
+    closeProfileAria: 'Close profile',
+    openProfileAria: 'View member profile',
+    emptyBioFallback: 'Member bio is currently unavailable.',
   },
   contact: {
     title: 'Want to join us? Or want to collaborate? Contact us!',

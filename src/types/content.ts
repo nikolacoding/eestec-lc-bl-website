@@ -88,9 +88,22 @@ export interface TranslationContent {
   team: {
     boardTitle: string;
     boardSubtitle: string;
+    executiveTitle: string;
+    executiveSubtitle: string;
+    coordinatorsTitle: string;
+    coordinatorsSubtitle: string;
     supervisoryTitle: string;
     supervisoryDescription: string;
+    supervisorRole: string;
+    vacantPositionLabel: string;
+    vacantPositionNote: string;
+    copyEmailAria: string;
+    copiedLabel: string;
     photoPlaceholderLabel: string;
+    backToBoardLabel: string;
+    closeProfileAria: string;
+    openProfileAria: string;
+    emptyBioFallback: string;
   };
   contact: {
     title: string;

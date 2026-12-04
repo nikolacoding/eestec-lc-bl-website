@@ -1,85 +1,165 @@
 import { BoardMember, SupervisoryMember } from '../types';
 
-export const BOARD_MEMBERS: BoardMember[] = [
+const BOARD_IMAGES_DIR = '/src/assets/images/board';
+
+const RAW_BOARD_BIOS = import.meta.glob('./board/*.txt', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+const BOARD_BIOS_BY_SLUG: Record<string, string> = Object.fromEntries(
+  Object.entries(RAW_BOARD_BIOS).map(([filePath, content]) => {
+    const match = filePath.match(/\/([^/]+)\.txt$/);
+    const slug = match ? match[1].toLowerCase() : filePath;
+    return [slug, typeof content === 'string' ? content.trim() : ''];
+  }),
+);
+
+export function normalizeMemberSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/đ/g, 'dj')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]/g, '');
+}
+
+export function getBoardImagePath(name: string): string {
+  return `${BOARD_IMAGES_DIR}/${normalizeMemberSlug(name)}.webp`;
+}
+
+export function getBoardMemberBio(name: string): string {
+  return BOARD_BIOS_BY_SLUG[normalizeMemberSlug(name)] ?? '';
+}
+
+export const EXECUTIVE_BOARD_MEMBERS: BoardMember[] = [
   {
     id: 'chair',
-    name: 'Marko Petrović',
-    role: 'Chairperson & Public Relations Coordinator',
-    email: 'chairperson@eestec-bl.org',
+    tier: 'executive',
+    name: 'Jovana Šikanjić',
+    role: {
+      sr: 'Predsjednik',
+      en: 'Chairperson',
+    },
+    secondaryNote: {
+      sr: 'PR koordinator',
+      en: 'PR Coordinator',
+    },
+    secondaryTier: 'coordinator',
+    email: 'chair@eestecbl.net',
+    secondaryEmail: 'pr@eestecbl.net',
+    image: getBoardImagePath('Jovana Šikanjić'),
   },
   {
-    id: 'vice',
-    name: 'Ana Kovačević',
-    role: 'Vice Chairperson & Treasurer',
-    email: 'treasurer@eestec-bl.org',
+    id: 'treasurer',
+    tier: 'executive',
+    name: 'Strahinja Vujasin',
+    role: {
+      sr: 'Blagajnik',
+      en: 'Treasurer',
+    },
+    email: 'vice@eestecbl.net',
+    image: getBoardImagePath('Strahinja Vujasin'),
   },
   {
     id: 'cp',
-    name: 'Nikola Jovanović',
-    role: 'Contact Person',
-    email: 'cp@eestec-bl.org',
-  },
-  {
-    id: 'design',
-    name: 'Milica Savić',
-    role: 'Design Coordinator',
-    email: 'design@eestec-bl.org',
-  },
-  {
-    id: 'hr',
-    name: 'Stefan Đukić',
-    role: 'Human Resources Coordinator',
-    email: 'hr@eestec-bl.org',
-  },
-  {
-    id: 'it',
-    name: 'Luka Babić',
-    role: 'Information Technology Coordinator',
-    email: 'it@eestec-bl.org',
-  },
-  {
-    id: 'fr',
-    name: 'Jelena Popović',
-    role: 'Fundraising Coordinator',
-    email: 'fr@eestec-bl.org',
+    tier: 'executive',
+    name: 'Milan Šobot',
+    role: {
+      sr: 'Kontakt osoba',
+      en: 'Contact Person',
+    },
+    email: 'cp@eestecbl.net',
+    image: getBoardImagePath('Milan Šobot'),
   },
 ];
 
-export const SUPERVISORY_MEMBERS: SupervisoryMember[] = [
+export const COORDINATOR_MEMBERS: BoardMember[] = [
   {
-    id: 'sup-1',
-    name: 'Aleksandar Ilić',
-    description:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    id: 'design',
+    tier: 'coordinator',
+    name: 'Andrej Popović',
+    teamCode: 'Design',
+    teamName: {
+      sr: 'Dizajn tim',
+      en: 'Design Team',
+    },
+    role: {
+      sr: 'Design koordinator',
+      en: 'Design Coordinator',
+    },
+    email: 'design@eestecbl.net',
+    image: getBoardImagePath('Andrej Popović'),
   },
   {
-    id: 'sup-2',
-    name: 'Katarina Marković',
-    description:
-      'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+    id: 'hr',
+    tier: 'coordinator',
+    name: 'Anastasija Mitrić',
+    teamCode: 'HR',
+    teamName: {
+      sr: 'Ljudski resursi',
+      en: 'Human Resources',
+    },
+    role: {
+      sr: 'HR koordinator',
+      en: 'HR Coordinator',
+    },
+    email: 'hr@eestecbl.net',
+    image: getBoardImagePath('Anastasija Mitrić'),
   },
   {
-    id: 'sup-3',
-    name: 'Nemanja Radić',
-    description:
-      'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+    id: 'it',
+    tier: 'coordinator',
+    name: 'Nikola Marković',
+    teamCode: 'IT',
+    teamName: {
+      sr: 'Informacione tehnologije',
+      en: 'Information Technology',
+    },
+    role: {
+      sr: 'IT koordinator',
+      en: 'IT Coordinator',
+    },
+    email: 'it@eestecbl.net',
+    image: getBoardImagePath('Nikola Marković'),
   },
   {
-    id: 'sup-4',
-    name: 'Teodora Simić',
-    description:
-      'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
-  },
-  {
-    id: 'sup-5',
-    name: 'Vuk Stojanović',
-    description:
-      'Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra.',
-  },
-  {
-    id: 'sup-6',
-    name: 'Sara Todorović',
-    description:
-      'Praesent dapibus, neque id cursus faucibus, tortor neque egestas augue, eu vulputate magna eros eu erat.',
+    id: 'fr',
+    tier: 'coordinator',
+    name: 'Anamarija Gvozden',
+    teamCode: 'FR',
+    teamName: {
+      sr: 'Prikupljanje sredstava',
+      en: 'Fundraising',
+    },
+    role: {
+      sr: 'FR koordinator',
+      en: 'FR Coordinator',
+    },
+    email: 'fr@eestecbl.net',
+    image: getBoardImagePath('Anamarija Gvozden'),
   },
 ];
+
+export const BOARD_MEMBERS: BoardMember[] = [
+  ...EXECUTIVE_BOARD_MEMBERS,
+  ...COORDINATOR_MEMBERS,
+];
+
+const SUPERVISOR_NAMES = [
+  'Dejan Tomić',
+  'Predrag Gajić',
+  'Emilija Medić',
+  'Aleksandar Dodik',
+  'Luka Pančić',
+  'Ana Vrljanović',
+] as const;
+
+export const SUPERVISORY_MEMBERS: SupervisoryMember[] = SUPERVISOR_NAMES.map(
+  (name, index) => ({
+    id: `sup-${index + 1}`,
+    name,
+    image: getBoardImagePath(name),
+  }),
+);

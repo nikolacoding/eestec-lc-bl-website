@@ -1,28 +1,54 @@
+import { useEffect, useRef, useState } from 'react';
+
 interface MemberPhotoProps {
   name: string;
   image?: string;
   altLabel: string;
+  muted?: boolean;
+  standalone?: boolean;
 }
 
-export function MemberPhoto({ name, image, altLabel }: MemberPhotoProps) {
-  if (image) {
-    return (
-      <div className="aspect-[4/3] w-full overflow-hidden border-b border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5">
-        <img
-          src={image}
-          alt={name}
-          referrerPolicy="no-referrer"
-          className="h-full w-full object-cover"
-        />
-      </div>
-    );
-  }
+type ImageStatus = 'loading' | 'loaded' | 'error';
+
+export function MemberPhoto({
+  name,
+  image,
+  altLabel,
+  muted = false,
+  standalone = false,
+}: MemberPhotoProps) {
+  const [status, setStatus] = useState<ImageStatus>(image ? 'loading' : 'error');
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    if (!image) {
+      setStatus('error');
+      return;
+    }
+
+    const img = imgRef.current;
+    if (img && img.complete) {
+      setStatus(img.naturalWidth > 0 ? 'loaded' : 'error');
+    } else {
+      setStatus('loading');
+    }
+  }, [image]);
+
+  const showImage = Boolean(image) && status !== 'error';
 
   return (
     <div
-      role="img"
-      aria-label={`${altLabel}: ${name}`}
-      className="relative aspect-[4/3] w-full overflow-hidden border-b border-black/10 dark:border-white/10 bg-[#E4E4E7] dark:bg-[#18181B] flex items-center justify-center"
+      role={!showImage || status !== 'loaded' ? 'img' : undefined}
+      aria-label={
+        !showImage || status !== 'loaded' ? `${altLabel}: ${name}` : undefined
+      }
+      className={`relative aspect-[4/3] w-full overflow-hidden flex items-center justify-center ${
+        standalone ? '' : 'border-b border-black/10 dark:border-white/10'
+      } ${
+        muted
+          ? 'bg-[#E8E8EB] dark:bg-[#141417]'
+          : 'bg-[#E4E4E7] dark:bg-[#18181B]'
+      }`}
     >
       <div
         aria-hidden="true"
@@ -35,7 +61,11 @@ export function MemberPhoto({ name, image, altLabel }: MemberPhotoProps) {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="relative text-[#71717A] dark:text-[#52525B]"
+        className={`relative transition-opacity duration-200 ${
+          muted
+            ? 'text-[#A1A1AA] dark:text-[#3F3F46]'
+            : 'text-[#71717A] dark:text-[#52525B]'
+        } ${status === 'loaded' ? 'opacity-0' : 'opacity-100'}`}
       >
         <circle cx="32" cy="22" r="11" stroke="currentColor" strokeWidth="2" />
         <path
@@ -45,6 +75,22 @@ export function MemberPhoto({ name, image, altLabel }: MemberPhotoProps) {
           strokeLinecap="square"
         />
       </svg>
+
+      {showImage && (
+        <img
+          ref={imgRef}
+          src={image}
+          alt={name}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onLoad={() => setStatus('loaded')}
+          onError={() => setStatus('error')}
+          className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-200 ${
+            status === 'loaded' ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      )}
     </div>
   );
 }

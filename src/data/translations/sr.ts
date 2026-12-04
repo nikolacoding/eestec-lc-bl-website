@@ -107,10 +107,25 @@ export const sr: TranslationContent = {
   team: {
     boardTitle: 'Upoznajte odbor',
     boardSubtitle:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.',
-    supervisoryTitle: 'Nadzorni odbor',
-    supervisoryDescription: 'Pomažu i savjetuju trenutni izvršni odbor',
+      'Struktura izvršnog odbora, koordinatora radnih timova i nadzornog odbora koji vode rad EESTEC LC Banja Luka.',
+    executiveTitle: '01. Izvršno rukovodstvo',
+    executiveSubtitle:
+      'Predsjednik, blagajnik i kontakt osoba zaduženi za zastupanje i strateško vođenje komiteta.',
+    coordinatorsTitle: 'Koordinatori timova',
+    coordinatorsSubtitle:
+      'Koordinatori koji vode operativne timove — Design, HR, IT, PR i FR.',
+    supervisoryTitle: 'Supervizori',
+    supervisoryDescription: 'Pomažu i savjetuju trenutni izvršni odbor.',
+    supervisorRole: 'Supervizor',
+    vacantPositionLabel: 'Trenutno upražnjeno',
+    vacantPositionNote: 'Pozicija trenutno nije popunjena',
+    copyEmailAria: 'Kopiraj email adresu',
+    copiedLabel: 'Kopirano',
     photoPlaceholderLabel: 'Fotografija člana',
+    backToBoardLabel: 'Nazad',
+    closeProfileAria: 'Zatvori profil',
+    openProfileAria: 'Prikaži profil člana',
+    emptyBioFallback: 'Opis člana trenutno nije dostupan.',
   },
   contact: {
     title: 'Želite da nam se pridružite? Ili želite saradnju? Kontaktirajte nas!',

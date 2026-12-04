@@ -1,2 +1,8 @@
-export { BOARD_MEMBERS, SUPERVISORY_MEMBERS } from './team';
+export {
+  BOARD_MEMBERS,
+  COORDINATOR_MEMBERS,
+  EXECUTIVE_BOARD_MEMBERS,
+  getBoardMemberBio,
+  SUPERVISORY_MEMBERS,
+} from './team';
 export { TRANSLATIONS } from './translations';
