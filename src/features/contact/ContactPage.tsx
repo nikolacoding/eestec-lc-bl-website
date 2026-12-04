@@ -30,9 +30,6 @@ export function ContactPage({ language }: ContactPageProps) {
         <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0A0A0B] dark:text-white leading-[1.12] [text-wrap:balance]">
           {t.title}
         </h1>
-        <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#52525B] dark:text-[#A1A1AA] max-w-2xl">
-          {t.subtitle}
-        </p>
       </motion.div>
 
       <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 items-stretch">
