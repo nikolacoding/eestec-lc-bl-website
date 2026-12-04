@@ -54,7 +54,7 @@ export const sr: TranslationContent = {
       eventsSuffix: '+',
       eventsLabel: 'organizovanih događaja',
     },
-    joinTitle: 'Pridruži nam se',
+    joinTitle: 'Studiraš u Banjaluci? Pridruži nam se!',
     joinDescription:
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
     joinCta: 'Kontaktirajte nas',
