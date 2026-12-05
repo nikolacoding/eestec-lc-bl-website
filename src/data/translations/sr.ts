@@ -63,7 +63,7 @@ export const sr: TranslationContent = {
     title: 'O nama',
     imageAlt: 'Studenti elektrotehnike na radionici i timskom radu',
     introParagraph1:
-      'EESTEC je neprofitno udruženje studenata koje povezuje studente elektrotehnike i računarstva širom Evrope kroz organizovanje međunarodnih događaja, radionica i razmjena. Udruženje je osnovano 1986. godine u Holandiji i trenutno se sastoji od 36 lokalnih komiteta u 24 države širom Evrope.',
+      'EESTEC je neprofitno udruženje studenata koje povezuje studente elektrotehnike i računarstva širom Evrope kroz organizovanje međunarodnih događaja, radionica i razmjena. Udruženje je osnovano 1986. godine u Holandiji i danas okuplja 36 lokalnih komiteta u 24 evropske države.',
     introParagraph2:
       'LK Banjaluka je postao punopravan član na EESTEC kongresu u Beogradu 2004 godine. Od tada smo organizovali preko 50 događaja i 200 naših studenata je imalo priliku da putuje širom Evrope na različite EESTEC manifestacije.',
     activitiesTitle: 'Aktivnosti',
@@ -141,3 +141,40 @@ export const sr: TranslationContent = {
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pratite naš rad putem zvaničnih kanala.',
   },
 };
+
+
+/*
+⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄
+⠄⠄⠄⠂⠄⠐⠄⠄⠄⠐⠄⠄⠂⠄⠐⠄⠄⠄⠄⠄⢀⣠⣶⣶⣿⣿⣿⣷⣶⣶⣤⣀⡀⠄⠄⠄⠄⠄⠄⠂⠄⠐⠄⠄⠂⠄⠐⠄⠄⠂⠄⠐⠄⠠⠄
+⠄⠄⡀⠠⠐⠄⠄⠁⠄⡀⠐⠄⠐⠈⠄⠄⠄⠄⣀⣴⣿⣿⣿⣿⣿⢿⣿⢿⣿⣿⣿⣿⣿⣿⣷⣦⡀⠄⠄⠄⠄⠁⢀⠈⠄⠈⠄⡀⠁⠄⡈⠄⠠⠄⠄
+⠄⠄⠄⡀⠄⡀⠈⠄⡀⠄⡀⠐⠄⠄⠄⠄⢀⣴⣿⣿⡿⣿⢽⣾⣽⢿⣺⡯⣷⣻⣽⣻⣟⣿⣿⣿⣿⣦⡀⠄⠄⠄⠄⡀⠐⠈⠄⠄⠄⠂⠄⠄⠄⠐⠄
+⠄⠄⠁⠄⠄⢀⠄⠁⠄⠄⢀⠄⠄⠄⠄⢀⣾⣿⣿⢿⡽⡯⣿⢾⣟⣿⣳⢿⡽⣾⣺⣳⣻⣺⣽⣻⡿⣿⣿⣦⠄⠄⠄⠄⠄⠄⠄⠂⠁⠄⠐⠄⡀⠄⠄
+⠄⠄⠂⠄⠁⠄⠄⠐⠈⠄⠄⠄⠄⠄⠄⣿⣿⣿⣯⢿⣽⣻⣽⣿⣿⣯⣿⣿⣿⣷⣻⢮⣗⡯⣞⡾⡹⡵⣻⣿⣇⠄⠄⠄⠂⠄⠄⠠⠐⠄⠂⠄⢀⠄⠄
+⠄⠄⠂⠈⠄⠈⠄⠄⠂⠄⠁⠄⠄⠄⣸⣿⣿⣿⣿⡿⡾⣳⢿⢿⢿⠿⠿⠟⠟⠟⠿⣯⡾⣝⣗⣯⢪⢎⢗⣯⣿⣇⠄⠄⠄⠄⢀⠄⢀⠠⠄⠈⠄⠄⡀
+⠄⠄⠂⠄⡈⠄⠠⠄⠠⠐⠈⠄⠄⠄⠋⠉⠁⠑⠁⢉⣁⡁⠁⠁⠄⠄⠄⠄⠄⠄⠄⢉⢻⢽⣞⢾⣕⢕⢝⢎⣿⣿⡀⠄⠄⠄⠄⢀⠄⠄⡀⠐⠈⠄⠄
+⠄⠄⠂⠁⠄⠄⠄⠄⠄⠄⢀⠄⠄⠄⡧⠠⡀⠐⠂⣸⣿⢿⢔⢔⢤⢈⠡⡱⣩⢤⢴⣞⣾⣽⢾⣽⣺⡕⡕⡕⡽⣿⣿⠟⢶⠄⠄⠄⠄⠄⠄⠠⠄⠂⠄
+⠄⠄⠂⠄⠐⠄⠠⠄⠄⠂⠄⠄⠄⠄⣿⡳⡄⡢⡂⣿⣿⢯⣫⢗⣽⣳⡣⣗⢯⣟⣿⣿⢿⡽⣳⢗⡷⣻⡎⢎⢎⣿⡇⠻⣦⠃⠄⠄⠄⡀⠂⠠⠄⠂⠄
+⠄⠄⠂⠈⠄⠐⠄⠠⠄⠄⠂⠄⠄⠄⡿⡝⡜⣜⣬⣿⣿⣿⣷⣯⢺⠻⡻⣜⢔⠡⢓⢝⢕⢏⢗⢏⢯⡳⡝⡸⡸⣸⣧⡀⣹⣠⠄⠄⠄⡀⠐⢀⠐⠈⠄
+⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⣇⢪⢎⡧⡛⠛⠋⠋⠉⠙⣨⣮⣦⢅⡃⠇⡕⡌⡪⡨⢸⢨⢣⠫⡨⢪⢸⠰⣿⣇⣾⡞⠄⠄⠄⠄⠄⠄⠄⠄⠄
+⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⢑⡕⡵⡻⣕⠄⠄⠄⠔⡜⡗⡟⣟⢿⢮⢆⡑⢕⣕⢎⢮⡪⡎⡪⡐⢅⢇⢣⠹⡛⣿⡅⠄⠄⠄⠄⠄⠄⠄⠄⠄
+⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⢸⢎⠪⡊⣄⣰⣰⣵⣕⣮⣢⣳⡸⡨⠪⡨⠂⠄⠑⢏⠗⢍⠪⡢⢣⢃⠪⡂⣹⣽⣿⣷⡄⠄⠄⠄⠄⠄⠄⠄⠄
+⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⡸⠐⠝⠋⠃⠡⡕⠬⠎⠬⠩⠱⢙⣘⣑⣁⡈⠄⠄⡕⢌⢊⢪⠸⡘⡜⢌⠢⣸⣾⢿⣿⣿⡀⠄⠄⠄⠄⠄⠄⠄
+⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⡎⣐⠲⢒⢚⢛⢛⢛⢛⠛⠝⡋⡫⢉⠪⡱⠡⠄⠠⢣⢑⠱⡨⡊⡎⢜⢐⠅⢼⡾⣟⣿⣿⣷⠑⠐⢆⡤⣄⠄⠄
+⠄⢂⠐⠐⡀⠡⠄⠅⠈⠄⠁⠄⠄⣠⡃⡢⠨⢀⢂⢐⢐⢄⠑⠌⢌⢂⠢⠡⡑⡘⢌⠠⡘⡌⢎⠜⡌⢎⠜⡌⠢⠨⡸⣿⡽⣿⣿⣿⣣⠄⢪⢪⣺⡄⠄
+⠄⠂⠄⡁⠄⠂⡁⠈⡀⠂⣁⢴⠋⠁⡢⡑⡨⢐⢐⢌⠢⣂⢣⠩⡂⡢⡑⡑⡌⢜⠰⡨⢪⢘⠔⡱⢘⠔⡑⠨⢈⠐⢼⡷⣿⣻⢷⢯⢂⠣⡘⠔⡢⢿⡀
+⠄⠅⠂⡀⠂⢁⠄⠄⢀⢎⢎⠂⠄⠄⡢⡃⡢⢊⢔⢢⠣⡪⡢⢣⠪⡢⡑⡕⡜⡜⡌⢎⢢⠱⠨⡂⡑⠨⠄⠁⡂⡨⣺⡽⡯⡫⠣⠡⠢⢑⢈⠂⠌⡆⣧
+⠄⠂⠁⠄⠈⠄⠄⠄⢘⢜⢕⠄⠄⣰⡸⠐⠌⠆⢇⠎⡎⢎⢎⢎⢎⢎⢎⠎⡎⡪⠘⠌⠂⠁⠁⠄⢀⠄⢄⢢⢚⢮⢏⠞⡨⢂⠕⠉⠌⡠⠂⠌⢌⠢⣺
+⠄⣀⣤⣴⣶⣶⣶⢖⡧⡑⠬⡀⢀⡯⡃⡌⠈⠈⠄⠄⠈⠄⠄⠄⠄⠄⠂⠁⠄⠄⠄⠄⠄⠄⢄⢂⢢⢱⢱⢱⠱⢡⢑⠌⢂⠡⠠⠡⠡⡂⠅⢕⢁⢊⢎
+⣿⣿⢿⡿⠟⠉⠄⠁⢰⢌⠪⣀⡸⠨⢂⠌⡊⢄⢂⠠⠄⠄⠄⠄⠄⠄⠄⠄⠄⢀⠠⢐⢨⣘⢔⢵⠱⡃⡃⡕⡸⠐⡁⠌⡐⡨⠨⢊⠌⡢⢑⢅⠪⡰⡱
+⣏⣮⣤⣤⣤⡤⠄⠮⢏⠧⣣⢣⢎⠨⠄⠄⠨⢊⢪⢪⡫⡪⡊⡐⡐⡐⡌⡬⡪⡪⣎⢗⡕⡎⡣⠃⢅⠊⠆⠡⠠⡁⠢⡑⡐⢌⢌⠢⡑⡌⢆⢎⠎⠪⠈
+⡿⡝⠯⢏⠓⠄⠄⢀⢐⠈⡎⡎⡎⠄⠈⠄⠡⢂⠂⡕⡕⡕⠕⢌⢌⢢⢱⢸⡸⣪⢮⡣⡓⠌⠠⢑⠡⢈⠌⢌⢂⠪⠨⡂⣊⠢⡢⢣⢱⠸⠑⠁⠄⡀⢂
+⠁⣈⣀⣀⣀⡀⠄⢐⠔⠐⢨⢢⢣⠊⢀⠨⠨⢐⠐⡸⡸⡪⡱⡑⡌⡆⡇⡇⣏⢮⢪⢪⠊⠄⢑⢐⠨⡐⢌⠢⡪⡘⢌⠢⡢⢣⠪⠊⠄⠄⢀⠂⠁⠄⢂
+⣿⣿⣿⣿⠋⠄⠄⠄⠌⠨⠄⡣⡑⢅⠄⠄⠨⢐⠨⢰⢱⢣⢣⢪⢸⢨⡚⣞⢜⢎⢎⢎⠪⠐⠄⡆⡣⡪⡊⡪⡂⡪⡘⡌⡎⠊⠄⡐⠈⡀⢂⠈⠄⡁⡂
+⡟⠟⠝⠃⠄⠄⠄⠄⢌⠪⠄⡣⠊⠄⣷⣄⠄⠄⠌⢸⢸⠱⡱⡡⡣⡣⡳⡕⡇⡇⡇⠥⠑⠄⢡⢑⠕⢔⢑⠔⡌⡆⠇⠁⡀⠄⠁⠄⢂⠐⠠⠈⠄⢂⠐
+⣠⣤⣴⣤⡤⠄⠄⠄⢐⠅⠅⡊⠌⠄⣿⣿⣷⣤⣤⣂⣅⣑⠰⠨⠢⢑⣕⣜⣘⣨⣦⣥⣬⠄⢐⢅⢊⢢⢡⠣⠃⠄⡐⠠⠄⡂⠡⢈⠠⠈⠄⠡⠈⠄⠨
+⣿⣿⣿⡟⠄⠄⠄⠄⠄⢌⠢⢨⠨⠄⢹⢛⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⢿⠟⠄⢰⢰⢱⠑⠁⢀⠐⡀⠂⠄⠡⠐⠐⡀⠂⡁⠌⠠⠁⠌⢐
+⡟⠝⠈⠄⠄⠄⠄⠄⠂⠠⡑⡱⢐⠄⢸⡲⡠⠄⠉⠙⠻⠿⣿⠿⠿⢛⠫⡩⡳⣸⠾⠁⢀⢢⠣⠃⠄⠠⠐⡀⠂⠄⠡⠈⠄⡁⠂⠄⠡⠐⢈⠠⠁⠌⠠
+⠄⠄⣀⣤⣤⣀⡀⠄⠂⠄⠐⢌⠆⢕⠈⣗⢥⢣⢡⢑⢌⡢⡢⢅⢇⢇⢯⢾⡽⠃⢀⠔⡅⠁⠄⠄⠨⢀⠡⠐⠈⠄⠡⢈⠐⡀⠅⠌⠠⠁⡂⠄⠡⢈⠐
+⣾⣿⢿⡿⡿⠇⠄⠄⠄⡀⢀⠢⠭⢆⠦⡿⡷⡷⡵⡷⡷⣵⢽⡮⣷⢽⡽⡓⠤⠤⠕⡁⠠⠄⠅⠄⠅⠄⠂⠌⠠⠡⠈⠄⢂⠐⠠⠨⠠⠁⠄⢂⠡⠐⡈
+
+*/
