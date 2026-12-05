@@ -41,7 +41,7 @@ export const sr: TranslationContent = {
       line3: 'LC Banja Luka',
     },
     heroSubtitle:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+      'Neprofitno udruženje koje kroz različite manifestacije povezuje studente elektrotehnike i računarstva širom Evrope.',
     heroImageAlt: 'Panorama Banjaluke sa tvrđavom Kastel i rijekom Vrbas',
     stats: {
       yearsValue: vr,
@@ -63,43 +63,43 @@ export const sr: TranslationContent = {
     title: 'O nama',
     imageAlt: 'Studenti elektrotehnike na radionici i timskom radu',
     introParagraph1:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+      'EESTEC je neprofitno udruženje studenata koje povezuje studente elektrotehnike i računarstva širom Evrope kroz organizovanje međunarodnih događaja, radionica i razmjena. Udruženje je osnovano 1986. godine u Holandiji i trenutno se sastoji od 36 lokalnih komiteta u 24 države širom Evrope.',
     introParagraph2:
-      'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+      'LK Banjaluka je postao punopravan član na EESTEC kongresu u Beogradu 2004 godine. Od tada smo organizovali preko 50 događaja i 200 naših studenata je imalo priliku da putuje širom Evrope na različite EESTEC manifestacije.',
     activitiesTitle: 'Aktivnosti',
     activitiesSubtitle:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.',
+      'Naš komitet već godinama uspješno organizuje aktivnosti u kojima su učestvovale stotine studenata.',
     activities: [
       {
         id: 'workshops',
         title: 'Radionice',
         description:
-          'Stručne tehničke radionice i praktični projekti iz oblasti elektrotehnike i računarstva za studente.',
+          'Stručne radionice za studente elektrotehnike i računarstva.',
       },
       {
         id: 'soft-skills',
-        title: 'Soft Skills Akademija',
+        title: 'Soft Skills Academy',
         description:
-          'Treninzi komunikacije, timskog rada, liderstva i prezentacionih vještina za buduće inženjere.',
+          'Obrazovni program koji pruža studentima vještine ključne za zapošljavanje i uspjeh u karijeri.',
       },
       {
         id: 'international-events',
         title: 'Međunarodni događaji',
         description:
-          'Okupljanja, razmjene i konferencije koje povezuju studente iz različitih evropskih lokalnih komiteta.',
+          'Manifestacije koje povezuju članove različitih komiteta.',
       },
       {
         id: 'travel',
         title: 'Putovanja',
         description:
-          'Studijska putovanja i posjete partnerskim komitetima širom Evrope radi sticanja novih iskustava.',
+          'Radionice, konferencije i razmjene pružaju studentima priliku da putuju na različite destinacije i steknu nova iskustva.',
       },
     ],
     missionTitle: 'Naš cilj',
     missionParagraph1:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.',
+      'Upoznavanje studenata sa razvojem industrije i podsticanje njihovog ličnog napretka kroz sticanje novih iskustava.',
     missionParagraph2:
-      'Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla.',
+      'Ovaj cilj ostvarujemo kroz organizovanje radionica, seminara i različitih aktivnosti.',
   },
   news: {
     title: 'Novosti',
