@@ -1,4 +1,4 @@
-export { CONTACT_INFO, SOCIAL_LINKS } from './contact';
+export { CONTACT_INFO, MEMBERSHIP_FORM, SOCIAL_LINKS } from './contact';
 export { MEDIA_ASSETS } from './media';
 export {
   EASE_OUT_EXPO,

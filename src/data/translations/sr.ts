@@ -100,6 +100,16 @@ export const sr: TranslationContent = {
       'Upoznavanje studenata sa razvojem industrije i podsticanje njihovog ličnog napretka kroz sticanje novih iskustava.',
     missionParagraph2:
       'Ovaj cilj ostvarujemo kroz organizovanje radionica, seminara i različitih aktivnosti.',
+    joinKicker: 'Prijava za članstvo',
+    joinTitle: 'Pridruži nam se',
+    joinDescription:
+      'Zainteresovan si da nam se pridružiš? Popuni kratku anketu i kontaktiraćemo te ubrzo!',
+    joinExpandCta: 'Popuni anketu',
+    joinCollapseCta: 'Sakrij anketu',
+    joinEmbedNote: 'Prijavna anketa · Odgovor se šalje direktno bez preusmjeravanja',
+    joinOpenExternal: 'Otvori zasebno',
+    joinLoadingLabel: 'Učitavanje ankete...',
+    joinIframeTitle: 'Prijavna anketa za članstvo u EESTEC LC Banja Luka',
   },
   news: {
     title: 'Novosti',

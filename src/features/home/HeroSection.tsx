@@ -16,6 +16,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ content }: HeroSectionProps) {
   const [imageError, setImageError] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
 
   const stats: HomeStatItem[] = [
     {
@@ -41,21 +42,27 @@ export function HeroSection({ content }: HeroSectionProps) {
   return (
     <section className="relative overflow-hidden">
       {!imageError && (
-        <img
-          src={MEDIA_ASSETS.heroBackground}
-          alt={content.heroImageAlt}
-          referrerPolicy="no-referrer"
-          onError={() => setImageError(true)}
-          className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover object-[80%_center] sm:object-center blur-[3px] select-none"
-        />
+        <>
+          <img
+            src={MEDIA_ASSETS.heroBackground}
+            alt={content.heroImageAlt}
+            referrerPolicy="no-referrer"
+            onLoad={() => setImageLoaded(true)}
+            onError={() => setImageError(true)}
+            className={`pointer-events-none absolute inset-0 z-0 h-full w-full scale-110 object-cover object-center blur-[6px] select-none transition-opacity duration-300 ${
+              imageLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+          {imageLoaded && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-[#EFEFF1]/82 via-[#EFEFF1]/84 via-70% to-[#EFEFF1] dark:from-[#050507]/78 dark:via-[#050507]/82 dark:via-68% dark:to-[#050507] transition-colors duration-200"
+            />
+          )}
+        </>
       )}
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[#EFEFF1]/78 dark:bg-[#0A0A0B]/74 transition-colors duration-200"
-      />
-
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
         <motion.div
           initial={FADE_UP_INITIAL}
           animate={FADE_UP_ANIMATE}

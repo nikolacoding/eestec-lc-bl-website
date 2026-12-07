@@ -11,6 +11,12 @@ export const CONTACT_INFO = {
   },
 } as const;
 
+export const MEMBERSHIP_FORM = {
+  url: 'https://docs.google.com/forms/d/e/1FAIpQLSdSJRqcd6E1geYb7pZTNvtkqgSI-Vo1RM-LfyxdQyLjeeF7OQ/viewform',
+  embedUrl:
+    'https://docs.google.com/forms/d/e/1FAIpQLSdSJRqcd6E1geYb7pZTNvtkqgSI-Vo1RM-LfyxdQyLjeeF7OQ/viewform?embedded=true',
+} as const;
+
 export const SOCIAL_LINKS: SocialLink[] = [
   {
     id: 'instagram',

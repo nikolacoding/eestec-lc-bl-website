@@ -1,6 +1,7 @@
 import { TRANSLATIONS } from '../../data';
 import { Language } from '../../types';
 import { AboutIntroSection } from './AboutIntroSection';
+import { AboutJoinSection } from './AboutJoinSection';
 import { ActivitiesSection } from './ActivitiesSection';
 import { MissionSection } from './MissionSection';
 
@@ -30,6 +31,18 @@ export function AboutPage({ language }: AboutPageProps) {
         title={t.missionTitle}
         paragraph1={t.missionParagraph1}
         paragraph2={t.missionParagraph2}
+      />
+
+      <AboutJoinSection
+        kicker={t.joinKicker}
+        title={t.joinTitle}
+        description={t.joinDescription}
+        expandCta={t.joinExpandCta}
+        collapseCta={t.joinCollapseCta}
+        embedNote={t.joinEmbedNote}
+        openExternalLabel={t.joinOpenExternal}
+        loadingLabel={t.joinLoadingLabel}
+        iframeTitle={t.joinIframeTitle}
       />
     </div>
   );

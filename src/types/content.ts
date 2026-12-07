@@ -81,6 +81,15 @@ export interface TranslationContent {
     missionTitle: string;
     missionParagraph1: string;
     missionParagraph2: string;
+    joinKicker: string;
+    joinTitle: string;
+    joinDescription: string;
+    joinExpandCta: string;
+    joinCollapseCta: string;
+    joinEmbedNote: string;
+    joinOpenExternal: string;
+    joinLoadingLabel: string;
+    joinIframeTitle: string;
   };
   news: {
     title: string;

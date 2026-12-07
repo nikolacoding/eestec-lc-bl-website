@@ -92,6 +92,16 @@ export const en: TranslationContent = {
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.',
     missionParagraph2:
       'Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla.',
+    joinKicker: 'Membership Application',
+    joinTitle: 'Join Us',
+    joinDescription:
+      "Interested in joining us? Fill out a short survey and we'll get in touch soon!",
+    joinExpandCta: 'Open Survey',
+    joinCollapseCta: 'Hide Survey',
+    joinEmbedNote: 'Application survey · Submit directly without leaving the page',
+    joinOpenExternal: 'Open separately',
+    joinLoadingLabel: 'Loading survey...',
+    joinIframeTitle: 'EESTEC LC Banja Luka membership application survey',
   },
   news: {
     title: 'News',
