@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Compass, ExternalLink, Home, MapPin } from 'lucide-react';
 import {
@@ -9,6 +9,13 @@ import {
 } from '../../config';
 import { SocialIcon } from '../../components/ui';
 import { SocialPlatform } from '../../types';
+import {
+  CathedralLandmarkIcon,
+  HighwayCarIcon,
+  HighwayCarVariant,
+  HillClusterSvg,
+  KastelLandmarkIcon,
+} from './ContactMapLandmarks';
 
 interface ContactRouteMapCardProps {
   title: string;
@@ -49,6 +56,15 @@ const WAYPOINT_PLACEMENTS: Record<SocialPlatform, WaypointPlacement> = {
 const ROUTE_PATH_D =
   'M 110 345 C 185 345, 200 170, 290 170 C 375 170, 370 345, 450 345 C 545 345, 545 150, 640 150 C 745 150, 775 235, 880 235';
 
+interface ActiveHighwayCar {
+  id: number;
+  direction: 'up' | 'down';
+  variant: HighwayCarVariant;
+  duration: number;
+}
+
+const CAR_VARIANTS: HighwayCarVariant[] = ['slate', 'silver', 'navy', 'sand'];
+
 export function ContactRouteMapCard({
   title,
   subtitle,
@@ -69,6 +85,8 @@ export function ContactRouteMapCard({
   const mobileEndRef = useRef<HTMLDivElement>(null);
   const mobileSpineRef = useRef<HTMLDivElement>(null);
   const mobileDotRef = useRef<HTMLSpanElement>(null);
+  const mobileRoadRef = useRef<HTMLDivElement>(null);
+  const [mobileRoadWidth, setMobileRoadWidth] = useState(420);
 
   useEffect(() => {
     const syncMobileSpine = () => {
@@ -87,6 +105,10 @@ export function ContactRouteMapCard({
       spineEl.style.top = `${startCenterY}px`;
       spineEl.style.height = `${span}px`;
       spineEl.style.bottom = 'auto';
+
+      if (mobileRoadRef.current && mobileRoadRef.current.clientWidth > 0) {
+        setMobileRoadWidth(mobileRoadRef.current.clientWidth);
+      }
     };
 
     syncMobileSpine();
@@ -173,6 +195,106 @@ export function ContactRouteMapCard({
     return () => cancelAnimationFrame(rafId);
   }, [prefersReducedMotion]);
 
+  const [cars, setCars] = useState<ActiveHighwayCar[]>([]);
+  const nextCarIdRef = useRef(1);
+  const laneStateRef = useRef<{
+    up: { lastSpawnAt: number; lastDuration: number };
+    down: { lastSpawnAt: number; lastDuration: number };
+  }>({
+    up: { lastSpawnAt: 0, lastDuration: 2 },
+    down: { lastSpawnAt: 0, lastDuration: 2 },
+  });
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setCars([]);
+      return;
+    }
+
+    let cancelled = false;
+    const timeouts = new Set<number>();
+
+    const scheduleTimeout = (fn: () => void, ms: number) => {
+      const id = window.setTimeout(() => {
+        timeouts.delete(id);
+        fn();
+      }, ms);
+      timeouts.add(id);
+    };
+
+    const spawnCar = (preferredDir?: 'up' | 'down') => {
+      if (cancelled || document.hidden) return;
+
+      const now = performance.now();
+      const MIN_LANE_GAP_MS = 1050;
+      const randomDir: 'up' | 'down' =
+        preferredDir ?? (Math.random() < 0.5 ? 'down' : 'up');
+      const altDir: 'up' | 'down' = randomDir === 'down' ? 'up' : 'down';
+
+      let chosenDir: 'up' | 'down' | null = null;
+      if (now - laneStateRef.current[randomDir].lastSpawnAt >= MIN_LANE_GAP_MS) {
+        chosenDir = randomDir;
+      } else if (
+        now - laneStateRef.current[altDir].lastSpawnAt >= MIN_LANE_GAP_MS
+      ) {
+        chosenDir = altDir;
+      }
+
+      if (!chosenDir) return;
+
+      const lane = laneStateRef.current[chosenDir];
+      let duration = 1.6 + Math.random() * 0.95; // 1.6s – 2.55s crossing speed
+      // Prevent catching up to a slower car still traveling in the same lane
+      const elapsedSinceLastSec = (now - lane.lastSpawnAt) / 1000;
+      if (elapsedSinceLastSec < lane.lastDuration && duration < lane.lastDuration) {
+        duration = lane.lastDuration + 0.05 + Math.random() * 0.25;
+      }
+
+      lane.lastSpawnAt = now;
+      lane.lastDuration = duration;
+
+      const variant =
+        CAR_VARIANTS[Math.floor(Math.random() * CAR_VARIANTS.length)];
+      const id = nextCarIdRef.current++;
+
+      setCars((prev) => [
+        ...prev.slice(-7),
+        { id, direction: chosenDir, variant, duration },
+      ]);
+
+      scheduleTimeout(() => {
+        if (!cancelled) {
+          setCars((prev) => prev.filter((c) => c.id !== id));
+        }
+      }, Math.ceil(duration * 1000) + 250);
+    };
+
+    const scheduleNext = () => {
+      const nextDelay = 800 + Math.random() * 1950; // Random 0.8s – 2.75s intervals
+      scheduleTimeout(() => {
+        if (cancelled) return;
+        spawnCar();
+        scheduleNext();
+      }, nextDelay);
+    };
+
+    // Quick initial traffic from both sides so highway feels alive immediately
+    const firstDir: 'up' | 'down' = Math.random() < 0.5 ? 'down' : 'up';
+    scheduleTimeout(() => spawnCar(firstDir), 450 + Math.random() * 450);
+    scheduleTimeout(
+      () => spawnCar(firstDir === 'down' ? 'up' : 'down'),
+      1150 + Math.random() * 750
+    );
+
+    scheduleNext();
+
+    return () => {
+      cancelled = true;
+      timeouts.forEach((t) => window.clearTimeout(t));
+      timeouts.clear();
+    };
+  }, [prefersReducedMotion]);
+
   return (
     <motion.section
       initial={FADE_UP_INITIAL}
@@ -229,13 +351,61 @@ export function ContactRouteMapCard({
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(10,10,11,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(10,10,11,0.06)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.055)_1px,transparent_1px)] bg-[size:32px_32px]"
         />
 
-        {/* SVG Layer: Vrbas River & Clean Red Route Path */}
+        {/* SVG Layer: Highway, Crosswalk, Vrbas River & Clean Red Route Path */}
         <svg
           viewBox="0 0 1000 480"
           preserveAspectRatio="none"
           aria-hidden="true"
           className="absolute inset-0 h-full w-full pointer-events-none select-none"
         >
+          {/* Full-Height Vertical Highway (Autocesta) Passing Through Facebook */}
+          <g>
+            {/* Roadbed with clear asphalt contrast against map & crosswalk */}
+            <rect
+              x="429"
+              y="-10"
+              width="42"
+              height="500"
+              className="fill-zinc-900/[0.14] dark:fill-black/[0.42]"
+            />
+            {/* Outer highway edges */}
+            <path
+              d="M 429 -10 V 490 M 471 -10 V 490"
+              className="stroke-black/[0.24] dark:stroke-white/[0.22]"
+              strokeWidth="1.25"
+            />
+            {/* Subtle inner shoulder markings */}
+            <path
+              d="M 432.5 -10 V 490 M 467.5 -10 V 490"
+              className="stroke-black/[0.08] dark:stroke-white/[0.08]"
+              strokeWidth="0.9"
+            />
+            {/* Center dashed highway lane divider (pauses cleanly at crosswalk) */}
+            <path
+              d="M 450 -10 V 323 M 450 367 V 490"
+              className="stroke-black/[0.24] dark:stroke-white/[0.26]"
+              strokeWidth="1.4"
+              strokeDasharray="9 7"
+            />
+
+            {/* Stop lines before & after the crosswalk */}
+            <path
+              d="M 431 328 H 448 M 452 328 H 469 M 431 362 H 448 M 452 362 H 469"
+              className="stroke-black/[0.24] dark:stroke-white/[0.24]"
+              strokeWidth="1.25"
+            />
+
+            {/* Zebra Pedestrian Crosswalk (Pješački prelaz) at Facebook (450, 345) — muted paint tone for sharp contrast with crimson route */}
+            <g className="fill-white/75 dark:fill-zinc-400/[0.34]">
+              <rect x="432.3" y="333" width="3.4" height="24" rx="0.8" />
+              <rect x="438.7" y="333" width="3.4" height="24" rx="0.8" />
+              <rect x="445.1" y="333" width="3.4" height="24" rx="0.8" />
+              <rect x="451.5" y="333" width="3.4" height="24" rx="0.8" />
+              <rect x="457.9" y="333" width="3.4" height="24" rx="0.8" />
+              <rect x="464.3" y="333" width="3.4" height="24" rx="0.8" />
+            </g>
+          </g>
+
           {/* Stylized Vrbas River Meander */}
           <path
             d="M 744 -14 C 712 104, 792 184, 756 300 C 730 384, 766 436, 738 498"
@@ -281,6 +451,69 @@ export function ContactRouteMapCard({
           />
         )}
 
+        {/* Periodic Highway Traffic (Randomized Cars in Both Directions) */}
+        {!prefersReducedMotion &&
+          cars.map((car) => (
+            <div
+              key={car.id}
+              aria-hidden="true"
+              style={{ left: car.direction === 'down' ? '43.95%' : '46.05%' }}
+              className="pointer-events-none absolute top-0 bottom-0 -translate-x-1/2 z-[11]"
+            >
+              <motion.div
+                initial={{ y: car.direction === 'down' ? -44 : 540 }}
+                animate={{ y: car.direction === 'down' ? 540 : -44 }}
+                transition={{
+                  duration: car.duration,
+                  ease: 'linear',
+                }}
+                className="will-change-transform"
+              >
+                <HighwayCarIcon
+                  direction={car.direction}
+                  variant={car.variant}
+                  className="w-[14px] h-[26px] lg:w-[16px] lg:h-[30px] drop-shadow-[0_2px_3px_rgba(0,0,0,0.22)]"
+                />
+              </motion.div>
+            </div>
+          ))}
+
+        {/* Subtle Surrounding Banja Luka Hills (Varied Scales) */}
+        <HillClusterSvg
+          variant="peaks"
+          className="pointer-events-none select-none absolute left-[2%] top-[9.5%] w-[104px] lg:w-[158px] opacity-90"
+        />
+        <HillClusterSvg
+          variant="knoll"
+          className="pointer-events-none select-none absolute left-[4.5%] top-[47%] w-[52px] lg:w-[66px] opacity-85"
+        />
+        <HillClusterSvg
+          variant="range"
+          className="pointer-events-none select-none absolute left-[23%] top-[57%] w-[82px] lg:w-[110px] opacity-85"
+        />
+        <HillClusterSvg
+          variant="knoll"
+          className="pointer-events-none select-none absolute right-[2%] top-[7.5%] w-[62px] lg:w-[82px] opacity-85"
+        />
+
+        {/* Subtle Central Banja Luka Landmark: Hram Hrista Spasitelja (across Vrbas from EESTEC, diagonal to Kastel) */}
+        <div
+          aria-hidden="true"
+          style={{ left: '67.5%', top: '46.5%' }}
+          className="pointer-events-none select-none absolute -translate-x-1/2 -translate-y-1/2"
+        >
+          <CathedralLandmarkIcon className="h-14 w-14 lg:h-[72px] lg:w-[72px]" />
+        </div>
+
+        {/* Subtle Riverside Banja Luka Landmark: Tvrđava Kastel */}
+        <div
+          aria-hidden="true"
+          style={{ left: '84%', top: '24.5%' }}
+          className="pointer-events-none select-none absolute -translate-x-1/2 -translate-y-1/2"
+        >
+          <KastelLandmarkIcon className="h-[62px] w-[78px] lg:h-[74px] lg:w-[92px]" />
+        </div>
+
         {/* Subtle River Labels at Both Ends (Latin & Cyrillic) */}
         <span
           aria-hidden="true"
@@ -308,25 +541,14 @@ export function ContactRouteMapCard({
           <span>Banja Luka</span>
         </div>
 
-        {/* START NODE: Home / Starting Location at (110, 345) -> 11%, 71.88% */}
+        {/* START NODE: Home Icon at (110, 345) -> 11%, 71.88% */}
         <div
           style={{ left: '11%', top: '71.88%' }}
+          aria-label={`${startLabel}: ${startName}`}
           className="absolute -translate-x-1/2 -translate-y-1/2 z-10"
         >
-          <div className="relative flex items-center justify-center">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-black/15 dark:border-white/20 bg-white dark:bg-[#17171C] text-[#0A0A0B] dark:text-white shadow-sm">
-              <Home className="h-4 w-4" aria-hidden="true" />
-            </div>
-
-            {/* Start Label Card */}
-            <div className="absolute left-0 top-full mt-2.5 rounded-lg border border-black/10 dark:border-white/12 bg-white/95 dark:bg-[#16161B]/95 px-3 py-2 shadow-sm whitespace-nowrap">
-              <p className="text-[10px] font-medium uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
-                {startLabel}
-              </p>
-              <p className="mt-0.5 font-display text-xs font-semibold text-[#0A0A0B] dark:text-white">
-                {startName}
-              </p>
-            </div>
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-black/15 dark:border-white/20 bg-white dark:bg-[#17171C] text-[#0A0A0B] dark:text-white shadow-sm">
+            <Home className="h-4 w-4" aria-hidden="true" />
           </div>
         </div>
 
@@ -476,7 +698,7 @@ export function ContactRouteMapCard({
           <div
             ref={mobileSpineRef}
             aria-hidden="true"
-            className="pointer-events-none absolute left-[18px] top-6 bottom-16 border-l-2 border-dashed border-[#DC2626]/65 dark:border-[#EF4444]/65"
+            className="pointer-events-none absolute left-[18px] top-4 bottom-16 z-[9] border-l-2 border-dashed border-[#DC2626]/75 dark:border-[#EF4444]/75"
           >
             {!prefersReducedMotion && (
               <span
@@ -487,69 +709,129 @@ export function ContactRouteMapCard({
             )}
           </div>
 
-          {/* Start Node */}
-          <div ref={mobileStartRef} className="relative flex items-center">
-            <div className="absolute -left-[55px] top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 items-center justify-center rounded-lg border border-black/15 dark:border-white/20 bg-white dark:bg-[#17171C] text-[#0A0A0B] dark:text-white shadow-sm">
+          {/* Start Node (Home icon only, no label card) */}
+          <div
+            ref={mobileStartRef}
+            aria-label={`${startLabel}: ${startName}`}
+            className="relative h-9 flex items-center"
+          >
+            <div className="absolute -left-[55px] top-1/2 -translate-y-1/2 z-[15] flex h-9 w-9 items-center justify-center rounded-lg border border-black/15 dark:border-white/20 bg-white dark:bg-[#17171C] text-[#0A0A0B] dark:text-white shadow-sm">
               <Home className="h-4 w-4" aria-hidden="true" />
-            </div>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -left-[19px] top-1/2 -translate-y-1/2 w-[19px] h-px bg-black/15 dark:bg-white/20"
-            />
-            <div className="w-full rounded-lg border border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#16161B]/95 px-3.5 py-2.5 shadow-sm">
-              <p className="text-[10px] font-medium uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
-                {startLabel}
-              </p>
-              <p className="mt-0.5 font-display text-sm font-semibold text-[#0A0A0B] dark:text-white">
-                {startName}
-              </p>
             </div>
           </div>
 
-          {/* Social Stops along Mobile Route (uniform distance from spine) */}
+          {/* Social Stops along Mobile Route (with Horizontal Highway between Facebook & LinkedIn) */}
           {SOCIAL_LINKS.map((social) => (
-            <div key={social.id} className="relative flex items-center">
-              <span
-                aria-hidden="true"
-                className="absolute -left-[44px] top-1/2 -translate-y-1/2 z-10 h-3.5 w-3.5 rounded-full border-[2.5px] border-[#DC2626] dark:border-[#EF4444] bg-white dark:bg-[#0B0B0E]"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -left-[30px] top-1/2 -translate-y-1/2 w-[30px] h-px bg-[#DC2626]/45 dark:bg-[#EF4444]/50"
-              />
-              <a
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative z-10 w-full group flex items-center justify-between gap-3 rounded-lg border border-black/12 dark:border-white/12 bg-white/95 dark:bg-[#16161B]/95 px-3.5 py-3 shadow-sm transition-colors hover:border-[#DC2626]/60 dark:hover:border-[#EF4444]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-black/8 dark:border-white/10 bg-[#DC2626]/[0.06] dark:bg-[#EF4444]/[0.1]">
-                    <SocialIcon
-                      platform={social.id}
-                      className="text-[#DC2626] dark:text-[#EF4444]"
-                    />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-display text-sm font-semibold text-[#0A0A0B] dark:text-white group-hover:text-[#DC2626] dark:group-hover:text-[#EF4444] transition-colors">
-                      {social.label}
-                    </p>
-                    <p className="truncate text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                      {social.handle}
-                    </p>
-                  </div>
-                </div>
-                <ArrowUpRight
-                  className="h-4 w-4 shrink-0 text-[#71717A] group-hover:text-[#DC2626] dark:group-hover:text-[#EF4444] transition-colors"
+            <Fragment key={social.id}>
+              <div className="relative flex items-center">
+                <span
                   aria-hidden="true"
+                  className="absolute -left-[44px] top-1/2 -translate-y-1/2 z-[15] h-3.5 w-3.5 rounded-full border-[2.5px] border-[#DC2626] dark:border-[#EF4444] bg-white dark:bg-[#0B0B0E]"
                 />
-              </a>
-            </div>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-[30px] top-1/2 -translate-y-1/2 z-[9] w-[30px] h-px bg-[#DC2626]/45 dark:bg-[#EF4444]/50"
+                />
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative z-10 w-full group flex items-center justify-between gap-3 rounded-lg border border-black/12 dark:border-white/12 bg-white/95 dark:bg-[#16161B]/95 px-3.5 py-3 shadow-sm transition-colors hover:border-[#DC2626]/60 dark:hover:border-[#EF4444]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-black/8 dark:border-white/10 bg-[#DC2626]/[0.06] dark:bg-[#EF4444]/[0.1]">
+                      <SocialIcon
+                        platform={social.id}
+                        className="text-[#DC2626] dark:text-[#EF4444]"
+                      />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-display text-sm font-semibold text-[#0A0A0B] dark:text-white group-hover:text-[#DC2626] dark:group-hover:text-[#EF4444] transition-colors">
+                        {social.label}
+                      </p>
+                      <p className="truncate text-xs text-[#52525B] dark:text-[#A1A1AA]">
+                        {social.handle}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 text-[#71717A] group-hover:text-[#DC2626] dark:group-hover:text-[#EF4444] transition-colors"
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
+
+              {/* Full-Width Horizontal Mobile Highway (between Facebook & LinkedIn) */}
+              {social.id === 'facebook' && (
+                <div
+                  ref={mobileRoadRef}
+                  aria-hidden="true"
+                  className="pointer-events-none select-none relative -ml-[72px] -mr-4 h-[44px] z-[2] overflow-hidden bg-zinc-900/[0.14] dark:bg-black/[0.42] border-y border-black/[0.24] dark:border-white/[0.22]"
+                >
+                  {/* Subtle inner shoulder edges */}
+                  <div className="absolute inset-x-0 top-[3px] h-px bg-black/[0.08] dark:bg-white/[0.08]" />
+                  <div className="absolute inset-x-0 bottom-[3px] h-px bg-black/[0.08] dark:bg-white/[0.08]" />
+
+                  {/* Center horizontal dashed lane divider (pauses cleanly at crosswalk around x=35px) */}
+                  <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[15px] border-t-[1.5px] border-dashed border-black/[0.24] dark:border-white/[0.26]" />
+                  <div className="absolute left-[55px] right-0 top-1/2 -translate-y-1/2 border-t-[1.5px] border-dashed border-black/[0.24] dark:border-white/[0.26]" />
+
+                  {/* Stop lines on left and right sides of the pedestrian crosswalk */}
+                  <div className="absolute left-[19px] top-[3px] h-[17px] w-[1.25px] bg-black/[0.24] dark:bg-white/[0.24]" />
+                  <div className="absolute left-[19px] bottom-[3px] h-[17px] w-[1.25px] bg-black/[0.24] dark:bg-white/[0.24]" />
+                  <div className="absolute left-[51px] top-[3px] h-[17px] w-[1.25px] bg-black/[0.24] dark:bg-white/[0.24]" />
+                  <div className="absolute left-[51px] bottom-[3px] h-[17px] w-[1.25px] bg-black/[0.24] dark:bg-white/[0.24]" />
+
+                  {/* Zebra Pedestrian Crosswalk centered at x=35px (exact path of vertical route & glowing dot) */}
+                  <div className="absolute left-[23px] top-[3.5px] bottom-[3.5px] w-[24px] flex flex-col justify-between">
+                    <span className="block h-[3.5px] w-full rounded-[0.8px] bg-white/75 dark:bg-zinc-400/[0.34]" />
+                    <span className="block h-[3.5px] w-full rounded-[0.8px] bg-white/75 dark:bg-zinc-400/[0.34]" />
+                    <span className="block h-[3.5px] w-full rounded-[0.8px] bg-white/75 dark:bg-zinc-400/[0.34]" />
+                    <span className="block h-[3.5px] w-full rounded-[0.8px] bg-white/75 dark:bg-zinc-400/[0.34]" />
+                    <span className="block h-[3.5px] w-full rounded-[0.8px] bg-white/75 dark:bg-zinc-400/[0.34]" />
+                    <span className="block h-[3.5px] w-full rounded-[0.8px] bg-white/75 dark:bg-zinc-400/[0.34]" />
+                  </div>
+
+                  {/* Periodic Randomized Horizontal Traffic (Left-to-Right & Right-to-Left) */}
+                  {!prefersReducedMotion &&
+                    cars.map((car) => {
+                      const goingRight = car.direction === 'down';
+                      const startX = goingRight ? -40 : mobileRoadWidth + 40;
+                      const endX = goingRight ? mobileRoadWidth + 40 : -40;
+
+                      return (
+                        <div
+                          key={`m-${car.id}`}
+                          className={`absolute inset-x-0 z-[6] flex items-center ${
+                            goingRight ? 'bottom-0 h-[22px]' : 'top-0 h-[22px]'
+                          }`}
+                        >
+                          <motion.div
+                            initial={{ x: startX }}
+                            animate={{ x: endX }}
+                            transition={{
+                              duration: car.duration,
+                              ease: 'linear',
+                            }}
+                            className="will-change-transform flex items-center justify-center"
+                          >
+                            <HighwayCarIcon
+                              direction={goingRight ? 'right' : 'left'}
+                              variant={car.variant}
+                              className="w-[14px] h-[26px] drop-shadow-[0_1px_2px_rgba(0,0,0,0.22)]"
+                            />
+                          </motion.div>
+                        </div>
+                      );
+                    })}
+                </div>
+              )}
+            </Fragment>
           ))}
 
           {/* Destination Node */}
           <div ref={mobileEndRef} className="relative flex items-center">
-            <div className="absolute -left-[55px] top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 items-center justify-center rounded-lg bg-[#DC2626] dark:bg-[#EF4444] text-white shadow-md shadow-[#DC2626]/25 ring-4 ring-[#DC2626]/15 dark:ring-[#EF4444]/20">
+            <div className="absolute -left-[55px] top-1/2 -translate-y-1/2 z-[15] flex h-9 w-9 items-center justify-center rounded-lg bg-[#DC2626] dark:bg-[#EF4444] text-white shadow-md shadow-[#DC2626]/25 ring-4 ring-[#DC2626]/15 dark:ring-[#EF4444]/20">
               <MapPin className="h-4 w-4" aria-hidden="true" />
             </div>
             <span
@@ -576,6 +858,32 @@ export function ContactRouteMapCard({
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
             </a>
+          </div>
+        </div>
+
+        {/* Subtle Mobile Banja Luka Landscape Strip (Hills, Hram & Kastel) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none relative mt-5 pt-3.5 border-t border-black/[0.06] dark:border-white/[0.06] flex items-end justify-between gap-2"
+        >
+          <div className="flex items-end gap-1 sm:gap-1.5 min-w-0">
+            <HillClusterSvg
+              variant="knoll"
+              className="w-[34px] sm:w-[46px] shrink-0 opacity-85"
+            />
+            <CathedralLandmarkIcon className="h-11 w-11 sm:h-12 sm:w-12 shrink-0" />
+            <HillClusterSvg
+              variant="peaks"
+              className="w-[54px] sm:w-[76px] shrink-0 opacity-85"
+            />
+            <KastelLandmarkIcon className="h-11 w-[54px] sm:h-12 sm:w-[60px] shrink-0" />
+          </div>
+
+          <div className="flex items-center gap-1.5 pb-0.5 text-[9.5px] font-display font-semibold tracking-[0.16em] uppercase text-black/35 dark:text-white/30 shrink-0">
+            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-black/15 dark:border-white/15 text-[8.5px]">
+              N
+            </span>
+            <span>Banja Luka</span>
           </div>
         </div>
       </div>
