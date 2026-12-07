@@ -66,6 +66,15 @@ export function formatYearMonth(ym: ParsedYearMonth, language: Language): string
   return `${names[ym.month - 1]} ${ym.year}`;
 }
 
+export function formatShortYearMonth(
+  ym: ParsedYearMonth,
+  language: Language,
+): string {
+  const names = language === 'sr' ? MONTHS_SR : MONTHS_EN;
+  const shortYear = String(ym.year).slice(-2);
+  return `${names[ym.month - 1]} '${shortYear}`;
+}
+
 function pluralizeSrYears(years: number): string {
   const mod100 = years % 100;
   const mod10 = years % 10;
@@ -117,6 +126,31 @@ export function formatDurationMonths(
   return monthPart;
 }
 
+export function formatCompactDurationMonths(
+  totalMonths: number,
+  language: Language,
+): string {
+  if (totalMonths <= 0) {
+    return language === 'sr' ? '< 1 mj.' : '< 1 mo';
+  }
+
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+
+  if (language === 'sr') {
+    if (years > 0 && months > 0) return `${years} god. ${months} mj.`;
+    if (years > 0) return `${years} god.`;
+    return `${months} mj.`;
+  }
+
+  const yearPart = years === 1 ? '1 yr' : `${years} yrs`;
+  const monthPart = months === 1 ? '1 mo' : `${months} mos`;
+
+  if (years > 0 && months > 0) return `${yearPart} ${monthPart}`;
+  if (years > 0) return yearPart;
+  return monthPart;
+}
+
 export type RoleTimelineStatus = 'active' | 'completed' | 'upcoming';
 
 export interface ComputedTimelineRow {
@@ -129,6 +163,7 @@ export interface ComputedTimelineRow {
   durationMonths: number;
   periodLabel: string;
   durationLabel: string;
+  compactDurationLabel: string;
   leftPercent: number;
   widthPercent: number;
 }
@@ -136,6 +171,17 @@ export interface ComputedTimelineRow {
 export interface TimelineAxisTick {
   label: string;
   positionPercent: number;
+}
+
+export interface TimelineMilestone {
+  monthIndex: number;
+  label: string;
+  fullLabel: string;
+  positionPercent: number;
+  isToday: boolean;
+  align: 'left' | 'center' | 'right';
+  lane: 0 | 1;
+  showLabel: boolean;
 }
 
 export interface ComputedTimelineChart {
@@ -146,6 +192,8 @@ export interface ComputedTimelineChart {
   endLabel: string;
   totalDurationLabel: string;
   yearTicks: TimelineAxisTick[];
+  milestones: TimelineMilestone[];
+  hasStaggeredMilestones: boolean;
 }
 
 export function computeTimelineChart(
@@ -171,7 +219,12 @@ export function computeTimelineChart(
 
       if (parsedEnd) {
         effectiveEndIndex = Math.max(startIndex, toMonthIndex(parsedEnd));
-        status = effectiveEndIndex < nowIndex ? 'completed' : startIndex > nowIndex ? 'upcoming' : 'active';
+        status =
+          effectiveEndIndex < nowIndex
+            ? 'completed'
+            : startIndex > nowIndex
+              ? 'upcoming'
+              : 'active';
       } else if (startIndex > nowIndex) {
         effectiveEndIndex = startIndex;
         status = 'upcoming';
@@ -207,6 +260,10 @@ export function computeTimelineChart(
         durationMonths,
         periodLabel: `${formatYearMonth(startYm, language)} – ${endText}`,
         durationLabel: formatDurationMonths(durationMonths, language),
+        compactDurationLabel: formatCompactDurationMonths(
+          durationMonths,
+          language,
+        ),
       };
     })
     .filter((item): item is NonNullable<typeof item> => item !== null)
@@ -226,11 +283,14 @@ export function computeTimelineChart(
 
   const rows: ComputedTimelineRow[] = normalized.map((item) => {
     const leftPercent = ((item.startIndex - minIndex) / span) * 100;
-    const rawWidthPercent =
+    const exactWidthPercent =
       item.status === 'upcoming'
-        ? 2
-        : ((Math.max(0.5, item.endIndex - item.startIndex)) / span) * 100;
-    const clampedWidth = Math.min(100 - leftPercent, Math.max(3, rawWidthPercent));
+        ? 2.5
+        : ((item.endIndex - item.startIndex) / span) * 100;
+    const clampedWidth = Math.min(
+      100 - leftPercent,
+      Math.max(2.5, exactWidthPercent),
+    );
 
     return {
       ...item,
@@ -238,6 +298,67 @@ export function computeTimelineChart(
       widthPercent: clampedWidth,
     };
   });
+
+  // Extract unique key milestone dates from all role starts/ends + timeline bounds
+  const milestoneIndices = new Set<number>([minIndex, maxIndex]);
+  for (const item of normalized) {
+    milestoneIndices.add(item.startIndex);
+    milestoneIndices.add(item.endIndex);
+  }
+
+  const sortedIndices = Array.from(milestoneIndices).sort((a, b) => a - b);
+  const MIN_LABEL_GAP_PERCENT = 22;
+
+  const rawMilestones: TimelineMilestone[] = sortedIndices.map(
+    (monthIndex, idx) => {
+      const positionPercent = ((monthIndex - minIndex) / span) * 100;
+      const isFirst = idx === 0;
+      const isLast = idx === sortedIndices.length - 1;
+      const isToday = hasOngoing && monthIndex === nowIndex && isLast;
+      const ym = fromMonthIndex(monthIndex);
+
+      return {
+        monthIndex,
+        label: isToday ? todayLabel : formatShortYearMonth(ym, language),
+        fullLabel: isToday ? todayLabel : formatYearMonth(ym, language),
+        positionPercent,
+        isToday,
+        align: isFirst ? 'left' : isLast ? 'right' : 'center',
+        lane: 0,
+        showLabel: true,
+      };
+    },
+  );
+
+  // Assign labels across at most 2 vertical lanes so key dates never collide
+  if (rawMilestones.length > 2) {
+    let lastLane0Pos = 0;
+    let lastLane1Pos = -100;
+
+    for (let i = 1; i < rawMilestones.length - 1; i += 1) {
+      const m = rawMilestones[i];
+      const fitsLane0 =
+        m.positionPercent - lastLane0Pos >= MIN_LABEL_GAP_PERCENT &&
+        100 - m.positionPercent >= MIN_LABEL_GAP_PERCENT;
+
+      if (fitsLane0) {
+        m.lane = 0;
+        m.showLabel = true;
+        lastLane0Pos = m.positionPercent;
+      } else if (m.positionPercent - lastLane1Pos >= MIN_LABEL_GAP_PERCENT) {
+        m.lane = 1;
+        m.showLabel = true;
+        lastLane1Pos = m.positionPercent;
+      } else {
+        m.lane = 1;
+        m.showLabel = false;
+      }
+    }
+  }
+
+  const hasStaggeredMilestones = rawMilestones.some(
+    (m) => m.showLabel && m.lane === 1,
+  );
 
   const minYear = fromMonthIndex(minIndex).year;
   const maxYear = fromMonthIndex(maxIndex).year;
@@ -261,10 +382,13 @@ export function computeTimelineChart(
     minIndex,
     maxIndex,
     startLabel: formatYearMonth(fromMonthIndex(minIndex), language),
-    endLabel: hasOngoing && maxIndex === nowIndex
-      ? todayLabel
-      : formatYearMonth(fromMonthIndex(maxIndex), language),
+    endLabel:
+      hasOngoing && maxIndex === nowIndex
+        ? todayLabel
+        : formatYearMonth(fromMonthIndex(maxIndex), language),
     totalDurationLabel: formatDurationMonths(totalMonths, language),
     yearTicks,
+    milestones: rawMilestones,
+    hasStaggeredMilestones,
   };
 }
