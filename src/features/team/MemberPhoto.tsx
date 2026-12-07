@@ -7,6 +7,7 @@ interface MemberPhotoProps {
   muted?: boolean;
   standalone?: boolean;
   compact?: boolean;
+  aspectClass?: string;
 }
 
 type ImageStatus = 'loading' | 'loaded' | 'error';
@@ -18,6 +19,7 @@ export function MemberPhoto({
   muted = false,
   standalone = false,
   compact = false,
+  aspectClass = 'aspect-[4/3]',
 }: MemberPhotoProps) {
   const [status, setStatus] = useState<ImageStatus>(image ? 'loading' : 'error');
   const imgRef = useRef<HTMLImageElement>(null);
@@ -37,7 +39,7 @@ export function MemberPhoto({
   }, [image]);
 
   const showImage = Boolean(image) && status !== 'error';
-  const iconSize = compact ? 44 : 68;
+  const iconSize = compact ? 40 : 68;
 
   return (
     <div
@@ -45,7 +47,7 @@ export function MemberPhoto({
       aria-label={
         !showImage || status !== 'loaded' ? `${altLabel}: ${name}` : undefined
       }
-      className={`relative aspect-[4/3] w-full overflow-hidden flex items-center justify-center ${
+      className={`relative ${aspectClass} w-full overflow-hidden flex items-center justify-center ${
         standalone ? '' : 'border-b border-black/10 dark:border-white/10'
       } ${
         muted

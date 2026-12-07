@@ -67,11 +67,11 @@ export function MemberTimelineChart({
 
   if (!chart) {
     return (
-      <div className="px-5 py-5 sm:px-8 sm:py-6 border-t border-black/10 dark:border-white/10 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 className="font-display text-sm font-semibold tracking-tight text-[#0A0A0B] dark:text-white">
+      <div className="rounded-lg border border-black/10 dark:border-white/10 bg-white/75 dark:bg-[#17171C]/80 px-3.5 py-2.5 sm:px-4 sm:py-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h3 className="font-display text-[11px] sm:text-xs font-semibold uppercase tracking-[0.1em] text-[#52525B] dark:text-[#A1A1AA]">
           {title}
         </h3>
-        <p className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+        <p className="text-xs font-medium text-[#71717A] dark:text-[#A1A1AA]">
           {unknownLabel}
         </p>
       </div>
@@ -90,23 +90,23 @@ export function MemberTimelineChart({
   };
 
   return (
-    <div className="px-5 py-5 sm:px-8 sm:py-6 border-t border-black/10 dark:border-white/10">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 className="font-display text-sm font-semibold tracking-tight text-[#0A0A0B] dark:text-white">
+    <div className="rounded-lg border border-black/10 dark:border-white/10 bg-white/75 dark:bg-[#17171C]/80 px-3.5 py-3 sm:px-4 sm:py-3.5">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+        <h3 className="font-display text-[11px] sm:text-xs font-semibold uppercase tracking-[0.1em] text-[#52525B] dark:text-[#A1A1AA]">
           {title}
         </h3>
-        <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] tabular-nums">
+        <p className="text-[11px] text-[#52525B] dark:text-[#A1A1AA] tabular-nums">
           <span>{totalLabel}</span>
-          <span aria-hidden="true" className="mx-1.5 text-[#71717A]">
+          <span aria-hidden="true" className="mx-1 text-[#71717A]">
             ·
           </span>
-          <span className="font-medium text-[#0A0A0B] dark:text-white">
+          <span className="font-semibold text-[#0A0A0B] dark:text-white">
             {chart.totalDurationLabel}
           </span>
         </p>
       </div>
 
-      <div className="mt-4 space-y-3.5">
+      <div className="mt-2.5 space-y-2">
         {chart.rows.map((row, idx) => {
           const isCompleted = row.status === 'completed';
           const barClass = isCompleted
@@ -114,9 +114,9 @@ export function MemberTimelineChart({
             : TIER_BAR_ACTIVE[row.tier];
 
           return (
-            <div key={row.id} className="space-y-1.5">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-xs">
-                <div className="flex flex-wrap items-baseline gap-x-1.5">
+            <div key={row.id} className="space-y-1">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-[11px] leading-tight">
+                <div className="flex flex-wrap items-baseline gap-x-1">
                   <span
                     className={`font-semibold ${TIER_LABEL_COLOR[row.tier]} ${
                       isCompleted ? 'opacity-75' : ''
@@ -141,7 +141,7 @@ export function MemberTimelineChart({
                   </span>
                 </div>
 
-                <div className="flex flex-wrap items-baseline gap-x-1.5 text-[#52525B] dark:text-[#A1A1AA] tabular-nums">
+                <div className="flex flex-wrap items-baseline gap-x-1 text-[#52525B] dark:text-[#A1A1AA] tabular-nums">
                   <span>{row.periodLabel}</span>
                   {row.status !== 'upcoming' && (
                     <>
@@ -160,7 +160,7 @@ export function MemberTimelineChart({
               </div>
 
               <div
-                className="relative h-2.5 w-full rounded-xs bg-black/6 dark:bg-white/7 overflow-hidden"
+                className="relative h-1.5 w-full rounded-xs bg-black/6 dark:bg-white/7 overflow-hidden"
                 aria-hidden="true"
               >
                 {chart.yearTicks.map((tick) => (
@@ -175,8 +175,8 @@ export function MemberTimelineChart({
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
                   transition={{
-                    duration: 0.35,
-                    delay: 0.06 + idx * 0.05,
+                    duration: 0.32,
+                    delay: 0.05 + idx * 0.04,
                     ease: EASE_OUT_EXPO,
                   }}
                   style={{
@@ -192,14 +192,14 @@ export function MemberTimelineChart({
         })}
       </div>
 
-      <div className="relative mt-4 pt-2 border-t border-black/8 dark:border-white/8 flex items-center justify-between text-[11px] text-[#71717A] dark:text-[#71717A] tabular-nums">
+      <div className="relative mt-2.5 pt-1.5 border-t border-black/8 dark:border-white/8 flex items-center justify-between text-[10px] text-[#71717A] dark:text-[#71717A] tabular-nums">
         <span>{chart.startLabel}</span>
 
         {chart.yearTicks.map((tick) => (
           <span
             key={tick.label}
             style={{ left: `${tick.positionPercent}%` }}
-            className="absolute top-2 -translate-x-1/2 hidden sm:inline"
+            className="absolute top-1.5 -translate-x-1/2 hidden sm:inline"
           >
             {tick.label}
           </span>

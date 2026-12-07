@@ -162,6 +162,8 @@ export const sr: TranslationContent = {
     emailCardTitle: 'Pišite nam direktno',
     emailCardDescription:
       'Za saradnju, partnerstva ili pitanja o članstvu — email je najbrži način da stupite u kontakt sa našim odborom.',
+    emailSubjectPlaceholder: 'Predmet poruke (opciono)',
+    emailMessagePlaceholder: 'Unesite poruku koju želite da pošaljete...',
     addressLabel: 'Adresa',
     socialCardTitle: 'Društvene mreže',
     socialCardDescription:

@@ -67,15 +67,9 @@ export function JoinSurveyCard({
 
       <div className="relative p-6 sm:p-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div className="max-w-xl">
-          <div className="flex items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className="h-px w-5 bg-[#DC2626] dark:bg-[#EF4444]"
-            />
-            <p className="text-xs font-semibold tracking-wide text-[#DC2626] dark:text-[#EF4444]">
-              {kicker}
-            </p>
-          </div>
+          <p className="text-xs font-semibold tracking-wide text-[#DC2626] dark:text-[#EF4444]">
+            {kicker}
+          </p>
           <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0A0A0B] dark:text-white [text-wrap:balance]">
             {title}
           </h2>

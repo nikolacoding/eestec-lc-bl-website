@@ -1,15 +1,19 @@
 import { useState } from 'react';
 import { Image } from 'lucide-react';
-import eestecLogo from '../../assets/images/EESTEC_log.webp';
+import { MEDIA_ASSETS } from '../../config';
 
 interface EestecLogoProps {
-  src?: string;
+  lightSrc?: string;
+  darkSrc?: string;
   alt?: string;
+  className?: string;
 }
 
 export function EestecLogo({
-  src = eestecLogo,
+  lightSrc = MEDIA_ASSETS.logoRed,
+  darkSrc = MEDIA_ASSETS.logoWhite,
   alt = 'EESTEC LC Banja Luka logo',
+  className = 'h-9 sm:h-10 w-auto object-contain',
 }: EestecLogoProps) {
   const [imageError, setImageError] = useState(false);
 
@@ -20,13 +24,20 @@ export function EestecLogo({
           <Image className="h-4 w-4" aria-hidden="true" />
         </span>
       ) : (
-        <img
-          src={src}
-          alt={alt}
-          referrerPolicy="no-referrer"
-          onError={() => setImageError(true)}
-          className="h-10 w-auto object-contain"
-        />
+        <>
+          <img
+            src={lightSrc}
+            alt={alt}
+            onError={() => setImageError(true)}
+            className={`${className} block dark:hidden`}
+          />
+          <img
+            src={darkSrc}
+            alt={alt}
+            onError={() => setImageError(true)}
+            className={`${className} hidden dark:block`}
+          />
+        </>
       )}
     </span>
   );

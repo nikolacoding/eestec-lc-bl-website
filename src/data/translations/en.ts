@@ -154,6 +154,8 @@ export const en: TranslationContent = {
     emailCardTitle: 'Write to Us Directly',
     emailCardDescription:
       'For collaborations, partnerships, or membership questions — email is the fastest way to connect with our board.',
+    emailSubjectPlaceholder: 'Subject (optional)',
+    emailMessagePlaceholder: 'Write your message here...',
     addressLabel: 'Address',
     socialCardTitle: 'Social Media',
     socialCardDescription:

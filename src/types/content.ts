@@ -138,6 +138,8 @@ export interface TranslationContent {
     sendEmailLabel: string;
     emailCardTitle: string;
     emailCardDescription: string;
+    emailSubjectPlaceholder: string;
+    emailMessagePlaceholder: string;
     addressLabel: string;
     socialCardTitle: string;
     socialCardDescription: string;

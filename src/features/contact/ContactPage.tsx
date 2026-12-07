@@ -74,7 +74,6 @@ export function ContactPage({ language }: ContactPageProps) {
           <FeaturedEmailCard
             emailLabel={t.emailLabel}
             title={t.emailCardTitle}
-            description={t.emailCardDescription}
             email={CONTACT_INFO.email}
             sendEmailLabel={t.sendEmailLabel}
             copyButtonLabel={t.copyButtonLabel}

@@ -1,7 +1,7 @@
 import { SocialLink } from '../types';
 
 export const CONTACT_INFO = {
-  email: 'eesteclcbanjaluka@etf.unibl.org',
+  email: 'contact@eestecbl.net',
   address: 'Patre 5, 78000 Banja Luka, Bosna i Hercegovina',
   addressEn: 'Patre 5, 78000 Banja Luka, Bosnia and Herzegovina',
   mapsUrl: 'https://maps.app.goo.gl/6d8jiSHWRbvbU2kR8',
