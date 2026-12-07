@@ -1,0 +1,31 @@
+{
+  "roles": [
+    {
+      "title": {
+        "sr": "Član",
+        "en": "Member"
+      },
+      "tier": "member",
+      "start": "2024-12",
+      "end": null
+    },
+    {
+      "title": {
+        "sr": "PR koordinator",
+        "en": "PR Coordinator"
+      },
+      "tier": "coordinator",
+      "start": "2025-05",
+      "end": null
+    },
+    {
+      "title": {
+        "sr": "Predsjednik",
+        "en": "Chairperson"
+      },
+      "tier": "executive",
+      "start": "2026-06",
+      "end": null
+    }
+  ]
+}

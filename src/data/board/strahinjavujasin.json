@@ -1,0 +1,22 @@
+{
+  "roles": [
+    {
+      "title": {
+        "sr": "Član",
+        "en": "Member"
+      },
+      "tier": "member",
+      "start": "2025-10",
+      "end": null
+    },
+    {
+      "title": {
+        "sr": "Blagajnik",
+        "en": "Treasurer"
+      },
+      "tier": "executive",
+      "start": "2026-06",
+      "end": null
+    }
+  ]
+}

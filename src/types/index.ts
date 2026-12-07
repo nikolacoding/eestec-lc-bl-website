@@ -5,7 +5,10 @@ export type {
   LocalizedText,
   MemberProfile,
   ProfileTier,
+  SerializedMemberTimeline,
   SupervisoryMember,
+  TimelineRoleEntry,
+  TimelineRoleTier,
 } from './team';
 export type {
   ActivityId,

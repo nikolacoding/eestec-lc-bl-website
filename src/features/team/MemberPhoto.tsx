@@ -6,6 +6,7 @@ interface MemberPhotoProps {
   altLabel: string;
   muted?: boolean;
   standalone?: boolean;
+  compact?: boolean;
 }
 
 type ImageStatus = 'loading' | 'loaded' | 'error';
@@ -16,6 +17,7 @@ export function MemberPhoto({
   altLabel,
   muted = false,
   standalone = false,
+  compact = false,
 }: MemberPhotoProps) {
   const [status, setStatus] = useState<ImageStatus>(image ? 'loading' : 'error');
   const imgRef = useRef<HTMLImageElement>(null);
@@ -35,6 +37,7 @@ export function MemberPhoto({
   }, [image]);
 
   const showImage = Boolean(image) && status !== 'error';
+  const iconSize = compact ? 44 : 68;
 
   return (
     <div
@@ -55,8 +58,8 @@ export function MemberPhoto({
         className="absolute inset-0 opacity-40 bg-member-grid"
       />
       <svg
-        width="68"
-        height="68"
+        width={iconSize}
+        height={iconSize}
         viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"

@@ -1,4 +1,9 @@
-import { BoardMember, SupervisoryMember } from '../types';
+import {
+  BoardMember,
+  SerializedMemberTimeline,
+  SupervisoryMember,
+  TimelineRoleEntry,
+} from '../types';
 
 const BOARD_IMAGES_DIR = '/src/assets/images/board';
 
@@ -8,6 +13,11 @@ const RAW_BOARD_BIOS = import.meta.glob('./board/*.txt', {
   eager: true,
 }) as Record<string, string>;
 
+const RAW_BOARD_TIMELINES = import.meta.glob('./board/*.json', {
+  import: 'default',
+  eager: true,
+}) as Record<string, SerializedMemberTimeline>;
+
 const BOARD_BIOS_BY_SLUG: Record<string, string> = Object.fromEntries(
   Object.entries(RAW_BOARD_BIOS).map(([filePath, content]) => {
     const match = filePath.match(/\/([^/]+)\.txt$/);
@@ -15,6 +25,16 @@ const BOARD_BIOS_BY_SLUG: Record<string, string> = Object.fromEntries(
     return [slug, typeof content === 'string' ? content.trim() : ''];
   }),
 );
+
+const BOARD_TIMELINES_BY_SLUG: Record<string, TimelineRoleEntry[]> =
+  Object.fromEntries(
+    Object.entries(RAW_BOARD_TIMELINES).map(([filePath, payload]) => {
+      const match = filePath.match(/\/([^/]+)\.json$/);
+      const slug = match ? match[1].toLowerCase() : filePath;
+      const roles = Array.isArray(payload?.roles) ? payload.roles : [];
+      return [slug, roles];
+    }),
+  );
 
 export function normalizeMemberSlug(name: string): string {
   return name
@@ -31,6 +51,10 @@ export function getBoardImagePath(name: string): string {
 
 export function getBoardMemberBio(name: string): string {
   return BOARD_BIOS_BY_SLUG[normalizeMemberSlug(name)] ?? '';
+}
+
+export function getBoardMemberTimeline(name: string): TimelineRoleEntry[] {
+  return BOARD_TIMELINES_BY_SLUG[normalizeMemberSlug(name)] ?? [];
 }
 
 export const EXECUTIVE_BOARD_MEMBERS: BoardMember[] = [
@@ -77,38 +101,6 @@ export const EXECUTIVE_BOARD_MEMBERS: BoardMember[] = [
 
 export const COORDINATOR_MEMBERS: BoardMember[] = [
   {
-    id: 'design',
-    tier: 'coordinator',
-    name: 'Andrej Popović',
-    teamCode: 'Design',
-    teamName: {
-      sr: 'Dizajn tim',
-      en: 'Design Team',
-    },
-    role: {
-      sr: 'Design koordinator',
-      en: 'Design Coordinator',
-    },
-    email: 'design@eestecbl.net',
-    image: getBoardImagePath('Andrej Popović'),
-  },
-  {
-    id: 'hr',
-    tier: 'coordinator',
-    name: 'Anastasija Mitrić',
-    teamCode: 'HR',
-    teamName: {
-      sr: 'Ljudski resursi',
-      en: 'Human Resources',
-    },
-    role: {
-      sr: 'HR koordinator',
-      en: 'HR Coordinator',
-    },
-    email: 'hr@eestecbl.net',
-    image: getBoardImagePath('Anastasija Mitrić'),
-  },
-  {
     id: 'it',
     tier: 'coordinator',
     name: 'Nikola Marković',
@@ -125,6 +117,22 @@ export const COORDINATOR_MEMBERS: BoardMember[] = [
     image: getBoardImagePath('Nikola Marković'),
   },
   {
+    id: 'design',
+    tier: 'coordinator',
+    name: 'Andrej Popović',
+    teamCode: 'Design',
+    teamName: {
+      sr: 'Dizajn tim',
+      en: 'Design Team',
+    },
+    role: {
+      sr: 'Design koordinator',
+      en: 'Design Coordinator',
+    },
+    email: 'design@eestecbl.net',
+    image: getBoardImagePath('Andrej Popović'),
+  },
+  {
     id: 'fr',
     tier: 'coordinator',
     name: 'Anamarija Gvozden',
@@ -139,6 +147,22 @@ export const COORDINATOR_MEMBERS: BoardMember[] = [
     },
     email: 'fr@eestecbl.net',
     image: getBoardImagePath('Anamarija Gvozden'),
+  },
+  {
+    id: 'hr',
+    tier: 'coordinator',
+    name: 'Anastasija Mitrić',
+    teamCode: 'HR',
+    teamName: {
+      sr: 'Ljudski resursi',
+      en: 'Human Resources',
+    },
+    role: {
+      sr: 'HR koordinator',
+      en: 'HR Coordinator',
+    },
+    email: 'hr@eestecbl.net',
+    image: getBoardImagePath('Anastasija Mitrić'),
   },
 ];
 

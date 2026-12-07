@@ -4,8 +4,9 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, Check, Copy, Mail, X } from 'lucide-react';
 import { EASE_OUT_EXPO } from '../../config';
 import { useClipboard } from '../../hooks';
-import { BoardTier, MemberProfile, ProfileTier } from '../../types';
+import { BoardTier, Language, MemberProfile, ProfileTier } from '../../types';
 import { MemberPhoto } from './MemberPhoto';
+import { MemberTimelineChart } from './MemberTimelineChart';
 
 const TIER_TEXT_COLOR: Record<ProfileTier, string> = {
   executive: 'text-[#DC2626] dark:text-[#EF4444]',
@@ -73,6 +74,7 @@ function ProfileEmailRow({
 
 interface MemberProfileOverlayProps {
   profile: MemberProfile | null;
+  language: Language;
   onClose: () => void;
   backLabel: string;
   closeAria: string;
@@ -80,10 +82,19 @@ interface MemberProfileOverlayProps {
   copyEmailAria: string;
   copiedLabel: string;
   emptyBioFallback: string;
+  timelineTitle: string;
+  timelineTotalLabel: string;
+  timelineActiveLabel: string;
+  timelineCompletedLabel: string;
+  timelineUpcomingLabel: string;
+  timelinePresentLabel: string;
+  timelineTodayLabel: string;
+  timelineUnknownLabel: string;
 }
 
 export function MemberProfileOverlay({
   profile,
+  language,
   onClose,
   backLabel,
   closeAria,
@@ -91,6 +102,14 @@ export function MemberProfileOverlay({
   copyEmailAria,
   copiedLabel,
   emptyBioFallback,
+  timelineTitle,
+  timelineTotalLabel,
+  timelineActiveLabel,
+  timelineCompletedLabel,
+  timelineUpcomingLabel,
+  timelinePresentLabel,
+  timelineTodayLabel,
+  timelineUnknownLabel,
 }: MemberProfileOverlayProps) {
   useEffect(() => {
     if (!profile) return;
@@ -279,6 +298,19 @@ export function MemberProfileOverlay({
                 )}
               </div>
             </div>
+
+            <MemberTimelineChart
+              entries={profile.timeline}
+              language={language}
+              title={timelineTitle}
+              totalLabel={timelineTotalLabel}
+              activeLabel={timelineActiveLabel}
+              completedLabel={timelineCompletedLabel}
+              upcomingLabel={timelineUpcomingLabel}
+              presentLabel={timelinePresentLabel}
+              todayLabel={timelineTodayLabel}
+              unknownLabel={timelineUnknownLabel}
+            />
           </motion.div>
         </motion.div>
       )}

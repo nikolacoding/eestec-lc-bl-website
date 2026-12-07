@@ -104,6 +104,14 @@ export interface TranslationContent {
     closeProfileAria: string;
     openProfileAria: string;
     emptyBioFallback: string;
+    timelineTitle: string;
+    timelineTotalLabel: string;
+    timelineActiveLabel: string;
+    timelineCompletedLabel: string;
+    timelineUpcomingLabel: string;
+    timelinePresentLabel: string;
+    timelineTodayLabel: string;
+    timelineUnknownLabel: string;
   };
   contact: {
     title: string;

@@ -3,6 +3,7 @@ import {
   COORDINATOR_MEMBERS,
   EXECUTIVE_BOARD_MEMBERS,
   getBoardMemberBio,
+  getBoardMemberTimeline,
   SUPERVISORY_MEMBERS,
   TRANSLATIONS,
 } from '../../data';
@@ -61,6 +62,7 @@ export function TeamPage({ language }: TeamPageProps) {
         secondaryEmail: member.secondaryEmail,
         image: member.image,
         bio: getBoardMemberBio(name),
+        timeline: getBoardMemberTimeline(name),
       };
     }
 
@@ -72,6 +74,7 @@ export function TeamPage({ language }: TeamPageProps) {
       primaryRole: t.supervisorRole,
       image: member.image,
       bio: getBoardMemberBio(member.name),
+      timeline: getBoardMemberTimeline(member.name),
     };
   }, [selected, language, t.supervisorRole]);
 
@@ -104,6 +107,7 @@ export function TeamPage({ language }: TeamPageProps) {
 
       <MemberProfileOverlay
         profile={activeProfile}
+        language={language}
         onClose={handleCloseProfile}
         backLabel={t.backToBoardLabel}
         closeAria={t.closeProfileAria}
@@ -111,6 +115,14 @@ export function TeamPage({ language }: TeamPageProps) {
         copyEmailAria={t.copyEmailAria}
         copiedLabel={t.copiedLabel}
         emptyBioFallback={t.emptyBioFallback}
+        timelineTitle={t.timelineTitle}
+        timelineTotalLabel={t.timelineTotalLabel}
+        timelineActiveLabel={t.timelineActiveLabel}
+        timelineCompletedLabel={t.timelineCompletedLabel}
+        timelineUpcomingLabel={t.timelineUpcomingLabel}
+        timelinePresentLabel={t.timelinePresentLabel}
+        timelineTodayLabel={t.timelineTodayLabel}
+        timelineUnknownLabel={t.timelineUnknownLabel}
       />
     </div>
   );

@@ -27,6 +27,19 @@ export interface SupervisoryMember {
 
 export type ProfileTier = BoardTier | 'supervisory';
 
+export type TimelineRoleTier = ProfileTier | 'member';
+
+export interface TimelineRoleEntry {
+  title: string | LocalizedText;
+  tier: TimelineRoleTier;
+  start: string;
+  end?: string | null;
+}
+
+export interface SerializedMemberTimeline {
+  roles: TimelineRoleEntry[];
+}
+
 export interface MemberProfile {
   id: string;
   name: string;
@@ -40,4 +53,5 @@ export interface MemberProfile {
   secondaryEmail?: string;
   image?: string;
   bio: string;
+  timeline: TimelineRoleEntry[];
 }

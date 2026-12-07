@@ -1,0 +1,22 @@
+{
+  "roles": [
+    {
+      "title": {
+        "sr": "Član",
+        "en": "Member"
+      },
+      "tier": "member",
+      "start": "2025-07",
+      "end": null
+    },
+    {
+      "title": {
+        "sr": "IT koordinator",
+        "en": "IT Team Coordinator"
+      },
+      "tier": "coordinator",
+      "start": "2026-06",
+      "end": null
+    }
+  ]
+}
