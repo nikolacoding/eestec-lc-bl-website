@@ -12,8 +12,12 @@ export const en: TranslationContent = {
     homeAria: 'Go to EESTEC LC Banja Luka homepage',
     themeToLight: 'Switch to light mode',
     themeToDark: 'Switch to dark mode',
+    themeLightShort: 'Light',
+    themeDarkShort: 'Dark',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
+    menuLabel: 'Menu',
+    menuCloseLabel: 'Close',
   },
   footer: {
     contactLabel: 'Contact',

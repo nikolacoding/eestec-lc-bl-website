@@ -22,8 +22,12 @@ export const sr: TranslationContent = {
     homeAria: 'Povratak na početnu stranicu EESTEC LC Banja Luka',
     themeToLight: 'Prebaci na svijetlu temu',
     themeToDark: 'Prebaci na tamnu temu',
+    themeLightShort: 'Svijetla',
+    themeDarkShort: 'Tamna',
     menuOpen: 'Otvori meni',
     menuClose: 'Zatvori meni',
+    menuLabel: 'Meni',
+    menuCloseLabel: 'Zatvori',
   },
   footer: {
     contactLabel: 'Kontakt',

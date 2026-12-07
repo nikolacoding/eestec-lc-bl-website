@@ -26,7 +26,6 @@ interface WaypointPlacement {
   leftPercent: number;
   topPercent: number;
   cardPosition: 'above' | 'below';
-  mobileIndentClass: string;
 }
 
 const WAYPOINT_PLACEMENTS: Record<SocialPlatform, WaypointPlacement> = {
@@ -34,19 +33,16 @@ const WAYPOINT_PLACEMENTS: Record<SocialPlatform, WaypointPlacement> = {
     leftPercent: 29,
     topPercent: 35.42,
     cardPosition: 'above',
-    mobileIndentClass: 'ml-0',
   },
   facebook: {
     leftPercent: 45,
     topPercent: 71.88,
     cardPosition: 'below',
-    mobileIndentClass: 'ml-4',
   },
   linkedin: {
     leftPercent: 64,
     topPercent: 31.25,
     cardPosition: 'above',
-    mobileIndentClass: 'ml-1.5',
   },
 };
 
@@ -68,8 +64,39 @@ export function ContactRouteMapCard({
   const desktopMapRef = useRef<HTMLDivElement>(null);
   const routePathRef = useRef<SVGPathElement>(null);
   const desktopDotRef = useRef<HTMLSpanElement>(null);
+  const mobileListRef = useRef<HTMLDivElement>(null);
+  const mobileStartRef = useRef<HTMLDivElement>(null);
+  const mobileEndRef = useRef<HTMLDivElement>(null);
   const mobileSpineRef = useRef<HTMLDivElement>(null);
   const mobileDotRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const syncMobileSpine = () => {
+      const listEl = mobileListRef.current;
+      const startEl = mobileStartRef.current;
+      const endEl = mobileEndRef.current;
+      const spineEl = mobileSpineRef.current;
+      if (!listEl || !startEl || !endEl || !spineEl || listEl.offsetHeight === 0) {
+        return;
+      }
+
+      const startCenterY = startEl.offsetTop + startEl.offsetHeight / 2;
+      const endCenterY = endEl.offsetTop + endEl.offsetHeight / 2;
+      const span = Math.max(0, endCenterY - startCenterY);
+
+      spineEl.style.top = `${startCenterY}px`;
+      spineEl.style.height = `${span}px`;
+      spineEl.style.bottom = 'auto';
+    };
+
+    syncMobileSpine();
+    const observer = new ResizeObserver(syncMobileSpine);
+    if (mobileListRef.current) {
+      observer.observe(mobileListRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -444,12 +471,12 @@ export function ContactRouteMapCard({
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(10,10,11,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(10,10,11,0.06)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.055)_1px,transparent_1px)] bg-[size:32px_32px]"
         />
 
-        <div className="relative pl-10 space-y-4">
-          {/* Vertical Dashed Route Spine */}
+        <div ref={mobileListRef} className="relative pl-14 space-y-4">
+          {/* Vertical Dashed Route Spine: starts at House center, ends exactly at Destination pin center */}
           <div
             ref={mobileSpineRef}
             aria-hidden="true"
-            className="pointer-events-none absolute left-[18px] top-5 bottom-8 border-l-2 border-dashed border-[#DC2626]/65 dark:border-[#EF4444]/65"
+            className="pointer-events-none absolute left-[18px] top-6 bottom-16 border-l-2 border-dashed border-[#DC2626]/65 dark:border-[#EF4444]/65"
           >
             {!prefersReducedMotion && (
               <span
@@ -461,11 +488,15 @@ export function ContactRouteMapCard({
           </div>
 
           {/* Start Node */}
-          <div className="relative">
-            <div className="absolute -left-10 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-lg border border-black/15 dark:border-white/20 bg-white dark:bg-[#17171C] text-[#0A0A0B] dark:text-white shadow-sm">
+          <div ref={mobileStartRef} className="relative flex items-center">
+            <div className="absolute -left-[55px] top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 items-center justify-center rounded-lg border border-black/15 dark:border-white/20 bg-white dark:bg-[#17171C] text-[#0A0A0B] dark:text-white shadow-sm">
               <Home className="h-4 w-4" aria-hidden="true" />
             </div>
-            <div className="rounded-lg border border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#16161B]/95 px-3.5 py-2.5 shadow-sm">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-[19px] top-1/2 -translate-y-1/2 w-[19px] h-px bg-black/15 dark:bg-white/20"
+            />
+            <div className="w-full rounded-lg border border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#16161B]/95 px-3.5 py-2.5 shadow-sm">
               <p className="text-[10px] font-medium uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
                 {startLabel}
               </p>
@@ -475,60 +506,61 @@ export function ContactRouteMapCard({
             </div>
           </div>
 
-          {/* Scattered Social Stops along Mobile Route */}
-          {SOCIAL_LINKS.map((social) => {
-            const placement = WAYPOINT_PLACEMENTS[social.id];
-            return (
-              <div key={social.id} className="relative flex items-center">
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[28px] top-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full border-[2.5px] border-[#DC2626] dark:border-[#EF4444] bg-white dark:bg-[#0B0B0E] z-10"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -left-[16px] top-1/2 -translate-y-1/2 w-6 h-px bg-[#DC2626]/45 dark:bg-[#EF4444]/50"
-                />
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`relative z-10 w-full ${placement.mobileIndentClass} group flex items-center justify-between gap-3 rounded-lg border border-black/12 dark:border-white/12 bg-white/95 dark:bg-[#16161B]/95 px-3.5 py-3 shadow-sm transition-colors hover:border-[#DC2626]/60 dark:hover:border-[#EF4444]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]`}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-black/8 dark:border-white/10 bg-[#DC2626]/[0.06] dark:bg-[#EF4444]/[0.1]">
-                      <SocialIcon
-                        platform={social.id}
-                        className="text-[#DC2626] dark:text-[#EF4444]"
-                      />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="font-display text-sm font-semibold text-[#0A0A0B] dark:text-white group-hover:text-[#DC2626] dark:group-hover:text-[#EF4444] transition-colors">
-                        {social.label}
-                      </p>
-                      <p className="truncate text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                        {social.handle}
-                      </p>
-                    </div>
+          {/* Social Stops along Mobile Route (uniform distance from spine) */}
+          {SOCIAL_LINKS.map((social) => (
+            <div key={social.id} className="relative flex items-center">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[44px] top-1/2 -translate-y-1/2 z-10 h-3.5 w-3.5 rounded-full border-[2.5px] border-[#DC2626] dark:border-[#EF4444] bg-white dark:bg-[#0B0B0E]"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-[30px] top-1/2 -translate-y-1/2 w-[30px] h-px bg-[#DC2626]/45 dark:bg-[#EF4444]/50"
+              />
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative z-10 w-full group flex items-center justify-between gap-3 rounded-lg border border-black/12 dark:border-white/12 bg-white/95 dark:bg-[#16161B]/95 px-3.5 py-3 shadow-sm transition-colors hover:border-[#DC2626]/60 dark:hover:border-[#EF4444]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-black/8 dark:border-white/10 bg-[#DC2626]/[0.06] dark:bg-[#EF4444]/[0.1]">
+                    <SocialIcon
+                      platform={social.id}
+                      className="text-[#DC2626] dark:text-[#EF4444]"
+                    />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-display text-sm font-semibold text-[#0A0A0B] dark:text-white group-hover:text-[#DC2626] dark:group-hover:text-[#EF4444] transition-colors">
+                      {social.label}
+                    </p>
+                    <p className="truncate text-xs text-[#52525B] dark:text-[#A1A1AA]">
+                      {social.handle}
+                    </p>
                   </div>
-                  <ArrowUpRight
-                    className="h-4 w-4 shrink-0 text-[#71717A] group-hover:text-[#DC2626] dark:group-hover:text-[#EF4444] transition-colors"
-                    aria-hidden="true"
-                  />
-                </a>
-              </div>
-            );
-          })}
+                </div>
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 text-[#71717A] group-hover:text-[#DC2626] dark:group-hover:text-[#EF4444] transition-colors"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+          ))}
 
           {/* Destination Node */}
-          <div className="relative pt-1">
-            <div className="absolute -left-10 top-4 flex h-9 w-9 items-center justify-center rounded-lg bg-[#DC2626] dark:bg-[#EF4444] text-white shadow-md shadow-[#DC2626]/25 ring-4 ring-[#DC2626]/15 dark:ring-[#EF4444]/20">
+          <div ref={mobileEndRef} className="relative flex items-center">
+            <div className="absolute -left-[55px] top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 items-center justify-center rounded-lg bg-[#DC2626] dark:bg-[#EF4444] text-white shadow-md shadow-[#DC2626]/25 ring-4 ring-[#DC2626]/15 dark:ring-[#EF4444]/20">
               <MapPin className="h-4 w-4" aria-hidden="true" />
             </div>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-[19px] top-1/2 -translate-y-1/2 w-[19px] h-px bg-[#DC2626]/55 dark:bg-[#EF4444]/60"
+            />
             <a
               href={mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block rounded-lg border border-[#DC2626]/35 dark:border-[#EF4444]/40 bg-white/98 dark:bg-[#171519]/98 p-4 shadow-md transition-colors hover:border-[#DC2626] dark:hover:border-[#EF4444] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
+              className="group block w-full rounded-lg border border-[#DC2626]/35 dark:border-[#EF4444]/40 bg-white/98 dark:bg-[#171519]/98 p-4 shadow-md transition-colors hover:border-[#DC2626] dark:hover:border-[#EF4444] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
             >
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#DC2626] dark:text-[#EF4444]">
                 {destinationLabel}

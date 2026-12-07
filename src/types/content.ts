@@ -37,8 +37,12 @@ export interface TranslationContent {
     homeAria: string;
     themeToLight: string;
     themeToDark: string;
+    themeLightShort: string;
+    themeDarkShort: string;
     menuOpen: string;
     menuClose: string;
+    menuLabel: string;
+    menuCloseLabel: string;
   };
   footer: {
     contactLabel: string;
