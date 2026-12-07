@@ -16,7 +16,7 @@ interface JoinSectionProps {
 
 export function JoinSection(props: JoinSectionProps) {
   return (
-    <section className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <section className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-4 pb-16 sm:pt-8 sm:pb-24">
       <motion.div
         initial={FADE_UP_INITIAL}
         whileInView={FADE_UP_ANIMATE}

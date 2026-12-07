@@ -23,9 +23,13 @@ interface ShootingStar {
 }
 
 function createStar(width: number, height: number): Star {
-  // Smoothly bias star density toward the bottom void while keeping sparse faint stars at the top
-  const depthSample = Math.pow(Math.random(), 0.55);
-  const minYRatio = Math.max(0, depthSample - 0.35);
+  // Keep top hero sparser while filling the entire lower void evenly
+  const heroBandRatio = Math.min(0.45, 680 / Math.max(1, height));
+  const inHeroBand = Math.random() < heroBandRatio * 0.55;
+  const depthSample = inHeroBand
+    ? Math.random() * heroBandRatio
+    : heroBandRatio + Math.random() * (1 - heroBandRatio);
+  const minYRatio = inHeroBand ? 0 : Math.max(0, heroBandRatio * 0.6);
   const speedScale = 0.2 + Math.random() * 0.72;
 
   return {
@@ -46,7 +50,8 @@ function createShootingStar(width: number, height: number): ShootingStar {
   const x = startFromLeft
     ? Math.random() * width * 0.78
     : width * (0.28 + Math.random() * 0.72);
-  const y = Math.random() * height * 0.46;
+  const skyMaxY = Math.min(height * 0.46, 620);
+  const y = Math.random() * skyMaxY;
   const speed = 350 + Math.random() * 250;
   const angle = startFromLeft
     ? Math.PI * (0.12 + Math.random() * 0.14)
@@ -103,8 +108,8 @@ export function StarfieldCanvas() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const targetCount = Math.min(
-        240,
-        Math.max(115, Math.floor((width * height) / 5600)),
+        420,
+        Math.max(140, Math.floor((width * height) / 6200)),
       );
 
       if (stars.length === 0) {
@@ -141,7 +146,8 @@ export function StarfieldCanvas() {
           }
         }
 
-        const yRatio = Math.max(0, Math.min(1, star.y / Math.max(1, height)));
+        const voidRampHeight = Math.min(Math.max(1, height), 1050);
+        const yRatio = Math.max(0, Math.min(1, star.y / voidRampHeight));
         // Subtle and faint in the upper hero, growing progressively brighter into the lower void
         const depthIntensity = 0.16 + 0.84 * Math.pow(yRatio, 1.35);
 

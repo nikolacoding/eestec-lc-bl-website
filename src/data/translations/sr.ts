@@ -13,7 +13,7 @@ else
 }
 export const sr: TranslationContent = {
   nav: {
-    about: 'O nama',
+    home: 'Početna',
     news: 'Novosti',
     team: 'Naš tim',
     contact: 'Kontakt',

@@ -1,1 +1,2 @@
-export { AboutPage } from './AboutPage';
+export { AboutIntroSection } from './AboutIntroSection';
+export { ActivitiesSection } from './ActivitiesSection';

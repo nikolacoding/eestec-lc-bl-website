@@ -1,7 +1,6 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Layout } from './components/layout';
 import {
-  AboutPage,
   ContactPage,
   HomePage,
   NewsPage,
@@ -18,8 +17,6 @@ interface PageViewProps {
 
 function PageView({ page, language, onNavigate }: PageViewProps) {
   switch (page) {
-    case 'about':
-      return <AboutPage language={language} />;
     case 'news':
       return <NewsPage language={language} />;
     case 'team':

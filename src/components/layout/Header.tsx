@@ -33,7 +33,7 @@ export function Header({
   const t = TRANSLATIONS[language];
 
   const navItems: NavItem[] = [
-    { id: 'about', label: t.nav.about },
+    { id: 'home', label: t.nav.home },
     { id: 'news', label: t.nav.news },
     { id: 'team', label: t.nav.team },
     { id: 'contact', label: t.nav.contact },

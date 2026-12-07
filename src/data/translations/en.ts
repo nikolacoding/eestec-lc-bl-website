@@ -3,7 +3,7 @@ import { TranslationContent } from '../../types';
 const currentYear: number = new Date().getFullYear();
 export const en: TranslationContent = {
   nav: {
-    about: 'About Us',
+    home: 'Home',
     news: 'News',
     team: 'Our Team',
     contact: 'Contact',

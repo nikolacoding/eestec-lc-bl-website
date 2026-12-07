@@ -28,7 +28,7 @@ export interface HomeStatItem {
 
 export interface TranslationContent {
   nav: {
-    about: string;
+    home: string;
     news: string;
     team: string;
     contact: string;

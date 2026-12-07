@@ -1,4 +1,4 @@
-export type PageId = 'home' | 'about' | 'news' | 'team' | 'contact';
+export type PageId = 'home' | 'news' | 'team' | 'contact';
 
 export type Language = 'sr' | 'en';
 

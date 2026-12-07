@@ -25,16 +25,17 @@ export function AboutIntroSection({
   return (
     <motion.section
       initial={FADE_UP_INITIAL}
-      animate={FADE_UP_ANIMATE}
-      transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-      className="pb-14 sm:pb-16"
+      whileInView={FADE_UP_ANIMATE}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
+      className="pt-8 pb-14 sm:pt-12 sm:pb-20"
     >
-      <h1 className="font-display text-3xl sm:text-2xl lg:text-5xl font-bold tracking-tight text-[#0A0A0B] dark:text-white [text-wrap:balance]">
+      <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0A0A0B] dark:text-white [text-wrap:balance]">
         {title}
-      </h1>
+      </h2>
 
       <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center">
-        <div className="md:col-span-5 overflow-hidden rounded-lg border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 aspect-video">
+        <div className="md:col-span-5 overflow-hidden rounded-xl border border-black/10 dark:border-white/12 bg-white/70 dark:bg-[#0F0F13]/85 aspect-video shadow-sm shadow-black/[0.04] dark:shadow-none">
           {imageError ? (
             <div className="flex h-full w-full items-center justify-center p-6 text-center">
               <span className="font-display text-sm font-medium text-[#52525B] dark:text-[#A1A1AA]">
@@ -52,7 +53,7 @@ export function AboutIntroSection({
           )}
         </div>
 
-        <div className="md:col-span-7 space-y-4 text-sm sm:text-base leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
+        <div className="md:col-span-7 space-y-4 text-sm sm:text-base leading-relaxed text-[#27272A] dark:text-[#D4D4D8]">
           <p>{introParagraph1}</p>
           <p>{introParagraph2}</p>
         </div>
