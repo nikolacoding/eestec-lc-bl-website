@@ -172,12 +172,12 @@ export const BOARD_MEMBERS: BoardMember[] = [
 ];
 
 const SUPERVISOR_NAMES = [
+  'Ana Vrljanović',
   'Dejan Tomić',
   'Predrag Gajić',
   'Emilija Medić',
   'Aleksandar Dodik',
   'Luka Pančić',
-  'Ana Vrljanović',
 ] as const;
 
 export const SUPERVISORY_MEMBERS: SupervisoryMember[] = SUPERVISOR_NAMES.map(

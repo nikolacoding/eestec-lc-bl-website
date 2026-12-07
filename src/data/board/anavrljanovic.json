@@ -1,3 +1,31 @@
 {
-  "roles": []
+  "roles": [
+    {
+      "title": {
+        "sr": "Član",
+        "en": "Member"
+      },
+      "tier": "member",
+      "start": "2022-12",
+      "end": null
+    },
+    {
+      "title": {
+        "sr": "Kontakt osoba",
+        "en": "Contact Person"
+      },
+      "tier": "executive",
+      "start": "2025-06",
+      "end": "2026-07"
+    },
+    {
+      "title": {
+        "sr": "Supervizor",
+        "en": "Supervisor"
+      },
+      "tier": "supervisory",
+      "start": "2026-07",
+      "end": null
+    }
+  ]
 }
