@@ -15,6 +15,7 @@ export type SocialPlatform = 'instagram' | 'facebook' | 'linkedin';
 export interface SocialLink {
   id: SocialPlatform;
   label: string;
+  handle: string;
   href: string;
 }
 
@@ -128,9 +129,20 @@ export interface TranslationContent {
     detailsTitle: string;
     emailLabel: string;
     copyEmailAria: string;
+    copyButtonLabel: string;
     copiedLabel: string;
+    sendEmailLabel: string;
+    emailCardTitle: string;
+    emailCardDescription: string;
     addressLabel: string;
     socialCardTitle: string;
     socialCardDescription: string;
+    mapTitle: string;
+    mapSubtitle: string;
+    mapStartLabel: string;
+    mapStartName: string;
+    mapDestinationLabel: string;
+    mapDestinationName: string;
+    mapOpenMapsLabel: string;
   };
 }

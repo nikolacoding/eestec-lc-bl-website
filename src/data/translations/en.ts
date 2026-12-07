@@ -138,16 +138,28 @@ export const en: TranslationContent = {
     timelineUnknownLabel: 'Unknown',
   },
   contact: {
-    title: 'Want to join us? Or want to collaborate? Contact us!',
+    title: 'Want to know more about us? Find us at the following destinations!',
     subtitle:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      'Find your way to us in Banja Luka, stop by our social channels along the route, or reach out directly via email.',
     detailsTitle: 'Direct Contact',
-    emailLabel: 'Email',
+    emailLabel: 'Official Email',
     copyEmailAria: 'Copy email address',
+    copyButtonLabel: 'Copy',
     copiedLabel: 'Copied',
+    sendEmailLabel: 'Send Email',
+    emailCardTitle: 'Write to Us Directly',
+    emailCardDescription:
+      'For collaborations, partnerships, or membership questions — email is the fastest way to connect with our board.',
     addressLabel: 'Address',
     socialCardTitle: 'Social Media',
     socialCardDescription:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Follow our updates on official channels.',
+      'Follow our updates on official channels.',
+    mapTitle: 'How to Reach Us',
+    mapSubtitle: 'From you to us through our social media',
+    mapStartLabel: 'Starting Point',
+    mapStartName: 'Your Home',
+    mapDestinationLabel: 'Destination',
+    mapDestinationName: 'EESTEC LC Banja Luka',
+    mapOpenMapsLabel: 'Open in Maps',
   },
 };

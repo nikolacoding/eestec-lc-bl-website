@@ -146,17 +146,29 @@ export const sr: TranslationContent = {
     timelineUnknownLabel: 'Nepoznato',
   },
   contact: {
-    title: 'Želite da nam se pridružite? Ili želite saradnju? Kontaktirajte nas!',
+    title: 'Želite da znate više o nama? Pronađite nas na sljedećim destinacijama!',
     subtitle:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      'Pronađite put do nas u Banjaluci, svratite na naše društvene mreže usput ili nam pošaljite direktan email.',
     detailsTitle: 'Direktni podaci',
-    emailLabel: 'Email',
+    emailLabel: 'Zvanični email',
     copyEmailAria: 'Kopiraj email adresu',
+    copyButtonLabel: 'Kopiraj',
     copiedLabel: 'Kopirano',
+    sendEmailLabel: 'Pošalji email',
+    emailCardTitle: 'Pišite nam direktno',
+    emailCardDescription:
+      'Za saradnju, partnerstva ili pitanja o članstvu — email je najbrži način da stupite u kontakt sa našim odborom.',
     addressLabel: 'Adresa',
     socialCardTitle: 'Društvene mreže',
     socialCardDescription:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pratite naš rad putem zvaničnih kanala.',
+      'Pratite naš rad putem zvaničnih kanala.',
+    mapTitle: 'Kako do nas',
+    mapSubtitle: 'Od tebe do nas preko društvenih mreža',
+    mapStartLabel: 'Početna lokacija',
+    mapStartName: 'Tvoja kuća',
+    mapDestinationLabel: 'Odredište',
+    mapDestinationName: 'EESTEC LC Banja Luka',
+    mapOpenMapsLabel: 'Otvori na mapi',
   },
 };
 
