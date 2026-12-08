@@ -389,33 +389,33 @@ export function SecretSantaGame({ language }: SecretSantaGameProps) {
   return (
     <section
       aria-labelledby="secret-santa-heading"
-      className="relative rounded-2xl border border-emerald-700/20 dark:border-sky-300/20 bg-gradient-to-br from-[#EEF6FF] via-[#F8FAFC] to-[#ECFDF5] dark:from-[#0E1622] dark:via-[#10191C] dark:to-[#161116] overflow-hidden shadow-sm shadow-sky-950/[0.06] dark:shadow-[0_14px_36px_-16px_rgba(125,211,252,0.16)]"
+      className="relative rounded-2xl border border-sky-500/25 dark:border-sky-300/25 bg-gradient-to-b from-[#EDF5FF] to-[#F8FAFC] dark:from-[#0E1624] dark:to-[#11151E] overflow-hidden shadow-sm shadow-sky-950/[0.06] dark:shadow-[0_14px_36px_-16px_rgba(125,211,252,0.18)]"
     >
-      {/* Live Falling Snow Across Entire Game Card */}
+      {/* Live Blizzard Snowfall Across Entire Game Card */}
       <FallingSnowOverlay density="arena" />
 
-      {/* Festive Top Ribbon (Holly Red -> Warm Gold -> Pine Green) */}
+      {/* Clean Icy Frost Top Accent */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] bg-gradient-to-r from-[#B91C1C] via-[#D97706] to-[#15803D]"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] bg-gradient-to-r from-sky-500/80 via-sky-300/55 to-transparent dark:from-sky-300/80 dark:via-sky-200/45 dark:to-transparent"
       />
 
       {/* Header with Background Gift Watermark */}
-      <div className="relative z-10 overflow-hidden border-b border-slate-800/10 dark:border-sky-200/15 px-5 py-5 sm:px-7 sm:py-6">
+      <div className="relative z-10 overflow-hidden border-b border-slate-900/10 dark:border-sky-200/15 px-5 py-5 sm:px-7 sm:py-6">
         <Gift
           aria-hidden="true"
           strokeWidth={1.2}
-          className="pointer-events-none select-none absolute -right-4 -bottom-6 sm:-right-5 sm:-bottom-7 h-32 w-32 sm:h-40 sm:w-40 -rotate-12 text-[#B91C1C]/[0.1] dark:text-[#EF4444]/[0.12]"
+          className="pointer-events-none select-none absolute -right-4 -bottom-6 sm:-right-5 sm:-bottom-7 h-32 w-32 sm:h-40 sm:w-40 -rotate-12 text-[#DC2626]/[0.09] dark:text-[#EF4444]/[0.11]"
         />
 
         <div className="relative z-10 min-w-0">
           <h2
             id="secret-santa-heading"
-            className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#111C24] dark:text-[#F8FAFC]"
+            className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]"
           >
             {ts.title}
           </h2>
-          <p className="mt-1.5 max-w-2xl text-sm text-[#425360] dark:text-[#A8B8C4] leading-relaxed">
+          <p className="mt-1.5 max-w-2xl text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
             {ts.description}
           </p>
         </div>
@@ -607,25 +607,25 @@ export function SecretSantaGame({ language }: SecretSantaGameProps) {
                       delay: prefersReducedMotion ? 0 : idx * 0.05,
                       ease: EASE_OUT_EXPO,
                     }}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-emerald-700/18 dark:border-emerald-400/20 bg-white/85 dark:bg-emerald-950/35 px-5 py-4 shadow-xs"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-900/10 dark:border-sky-200/18 bg-white/88 dark:bg-slate-900/55 px-5 py-4 shadow-xs"
                   >
-                    <span className="font-display text-lg font-bold text-[#14201A] dark:text-[#F8FAF9] truncate">
+                    <span className="font-display text-lg font-bold text-[#0F172A] dark:text-[#F8FAFC] truncate">
                       {pair.first}
                     </span>
 
-                    <span className="inline-flex items-center gap-1.5 text-[#B91C1C] dark:text-[#F87171] shrink-0">
+                    <span className="inline-flex items-center gap-1.5 text-[#DC2626] dark:text-[#F87171] shrink-0">
                       <span
                         aria-hidden="true"
-                        className="h-px w-4 bg-amber-600/45 dark:bg-amber-400/45"
+                        className="h-px w-4 bg-[#DC2626]/35 dark:bg-[#F87171]/40"
                       />
                       <Gift className="h-4 w-4" aria-hidden="true" />
                       <span
                         aria-hidden="true"
-                        className="h-px w-4 bg-amber-600/45 dark:bg-amber-400/45"
+                        className="h-px w-4 bg-[#DC2626]/35 dark:bg-[#F87171]/40"
                       />
                     </span>
 
-                    <span className="font-display text-lg font-bold text-[#14201A] dark:text-[#F8FAF9] truncate">
+                    <span className="font-display text-lg font-bold text-[#0F172A] dark:text-[#F8FAFC] truncate">
                       {pair.second}
                     </span>
                   </motion.div>
@@ -634,17 +634,17 @@ export function SecretSantaGame({ language }: SecretSantaGameProps) {
 
               {/* Countdown Progress Bar + Skip Button */}
               <div className="mx-auto max-w-sm space-y-4">
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-emerald-900/10 dark:bg-emerald-400/15">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-900/10 dark:bg-sky-200/15">
                   <div
                     style={{ width: `${memorizeProgress}%` }}
-                    className="h-full bg-gradient-to-r from-[#B91C1C] via-[#D97706] to-[#15803D] transition-[width] duration-75 ease-linear"
+                    className="h-full bg-[#DC2626] dark:bg-[#EF4444] transition-[width] duration-75 ease-linear"
                   />
                 </div>
 
                 <button
                   type="button"
                   onClick={() => beginRecallRound(level, 0, pairs)}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] dark:bg-[#DC2626] dark:hover:bg-[#EF4444] px-5 py-2.5 text-sm font-semibold text-white transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] dark:bg-[#DC2626] dark:hover:bg-[#EF4444] px-5 py-2.5 text-sm font-semibold text-white transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
                 >
                   <span>{ts.readyButton}</span>
                 </button>
@@ -722,12 +722,12 @@ export function SecretSantaGame({ language }: SecretSantaGameProps) {
                       }
                       transition={{ duration: 0.32 }}
                       aria-label={`${ts.giftAriaPrefix} ${gift.name}`}
-                      className={`group relative flex flex-col items-center justify-center rounded-xl border px-3 py-4 sm:py-5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C] ${
+                      className={`group relative flex flex-col items-center justify-center rounded-xl border px-3 py-4 sm:py-5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626] ${
                         isMatched
                           ? 'border-emerald-500/65 bg-emerald-500/[0.1] dark:bg-emerald-500/[0.15] cursor-default'
                           : isWrong
                             ? 'border-[#DC2626]/50 bg-[#DC2626]/[0.07] dark:bg-[#EF4444]/[0.1] opacity-55 cursor-not-allowed'
-                            : 'border-emerald-800/14 dark:border-emerald-400/18 bg-white/88 dark:bg-emerald-950/30 hover:-translate-y-1 hover:border-amber-500/70 dark:hover:border-amber-400/65 hover:shadow-md hover:shadow-emerald-950/[0.06] dark:hover:shadow-none cursor-pointer'
+                            : 'border-slate-900/12 dark:border-sky-200/18 bg-white/90 dark:bg-slate-900/55 hover:-translate-y-1 hover:border-[#DC2626]/55 dark:hover:border-sky-300/60 hover:shadow-md hover:shadow-sky-950/[0.06] dark:hover:shadow-none cursor-pointer'
                       }`}
                     >
                       {/* Corner status marker when matched or wrong */}

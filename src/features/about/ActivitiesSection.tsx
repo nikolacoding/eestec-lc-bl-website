@@ -90,26 +90,26 @@ export function ActivitiesSection({
         whileInView={FADE_UP_ANIMATE}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-        className="group relative mt-3 sm:mt-5 overflow-hidden rounded-xl border border-black/10 dark:border-white/10 bg-white/85 dark:bg-[#0E0E12]/88 backdrop-blur-sm p-5 sm:p-7 transition-colors duration-200 hover:border-[#DC2626]/50 dark:hover:border-[#EF4444]/50"
+        className="group relative mt-3 sm:mt-5 overflow-hidden rounded-xl border border-black/10 dark:border-white/10 bg-white/85 dark:bg-[#0E0E12]/88 backdrop-blur-sm p-4 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#DC2626]/50 dark:hover:border-[#EF4444]/50"
       >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#DC2626]/70 via-[#DC2626]/25 to-transparent opacity-65 transition-opacity duration-200 group-hover:opacity-100"
         />
 
-        <div className="flex items-start gap-3.5 sm:gap-5">
-          <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg border border-black/10 dark:border-white/10 bg-[#DC2626]/[0.06] dark:bg-[#EF4444]/[0.1] text-[#DC2626] dark:text-[#EF4444]">
-            <Target className="h-4 w-4 sm:h-4.5 sm:w-4.5" aria-hidden="true" />
-          </div>
+        <Target
+          aria-hidden="true"
+          strokeWidth={1.25}
+          className="pointer-events-none select-none absolute -right-4 -bottom-4 sm:-right-5 sm:-bottom-5 h-28 w-28 sm:h-36 sm:w-36 -rotate-12 text-[#DC2626]/[0.08] dark:text-[#EF4444]/[0.085] transition-all duration-300 group-hover:scale-105 group-hover:text-[#DC2626]/[0.14] dark:group-hover:text-[#EF4444]/[0.14]"
+        />
 
-          <div className="min-w-0">
-            <h3 className="font-display text-sm sm:text-lg font-semibold leading-snug text-[#0A0A0B] dark:text-white">
-              {missionTitle}
-            </h3>
-            <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA] max-w-4xl">
-              {missionParagraph1} {missionParagraph2}
-            </p>
-          </div>
+        <div className="relative z-10 min-w-0">
+          <h3 className="font-display text-sm sm:text-lg font-semibold leading-snug text-[#0A0A0B] dark:text-white">
+            {missionTitle}
+          </h3>
+          <p className="mt-2 sm:mt-2.5 text-xs sm:text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA] max-w-4xl">
+            {missionParagraph1} {missionParagraph2}
+          </p>
         </div>
       </motion.article>
     </section>

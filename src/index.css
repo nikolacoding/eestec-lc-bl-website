@@ -92,6 +92,15 @@
   }
 }
 
+@keyframes card-blizzard-fall {
+  0% {
+    transform: translate3d(-90px, -14%, 0);
+  }
+  100% {
+    transform: translate3d(170px, 114%, 0);
+  }
+}
+
 @keyframes card-sway-x {
   0%, 100% {
     transform: translate3d(-8px, 0, 0);
@@ -107,6 +116,70 @@
   }
   100% {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes card-mini-plane-flight {
+  0% {
+    transform: translate3d(-12%, 0, 0);
+  }
+  50% {
+    transform: translate3d(106%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-12%, 0, 0);
+  }
+}
+
+@keyframes card-mini-plane-flip {
+  0%, 49.4% {
+    transform: scaleX(1);
+  }
+  50%, 99.4% {
+    transform: scaleX(-1);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes card-plane-drop-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8%, 0) scale(0.7);
+  }
+  1.2% {
+    opacity: 0.62;
+    transform: translate3d(3px, 10%, 0) scale(1);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.9, 0.42);
+  }
+  25% {
+    opacity: 0.58;
+    transform: translate3d(32px, 112%, 0) scale(1);
+  }
+  26%, 100% {
+    opacity: 0;
+    transform: translate3d(32px, 112%, 0) scale(0.8);
+  }
+}
+
+@keyframes card-plane-drop-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8%, 0) scale(0.7);
+  }
+  1.2% {
+    opacity: 0.62;
+    transform: translate3d(-3px, 10%, 0) scale(1);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.9, 0.42);
+  }
+  25% {
+    opacity: 0.58;
+    transform: translate3d(-32px, 112%, 0) scale(1);
+  }
+  26%, 100% {
+    opacity: 0;
+    transform: translate3d(-32px, 112%, 0) scale(0.8);
   }
 }
 

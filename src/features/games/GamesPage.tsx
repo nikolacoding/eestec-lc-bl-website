@@ -43,39 +43,39 @@ export function GamesPage({ language, theme }: GamesPageProps) {
 
             {/* Primary Featured Games: Secret Santa & Slatkiši */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* 1. SECRET SANTA — Christmas Snowfall Theme */}
+              {/* 1. SECRET SANTA — Winter Blizzard Theme */}
               <button
                 type="button"
                 onClick={() => setSelectedGame('secret-santa')}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-emerald-700/20 dark:border-sky-300/20 bg-gradient-to-br from-[#EEF6FF] via-[#F8FAFC] to-[#ECFDF5] dark:from-[#0E1622] dark:via-[#10191C] dark:to-[#161116] p-7 sm:p-8 text-left shadow-sm shadow-sky-950/[0.05] dark:shadow-none transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B91C1C]/45 dark:hover:border-sky-300/45 hover:shadow-lg hover:shadow-sky-950/[0.08] dark:hover:shadow-[0_12px_32px_-12px_rgba(125,211,252,0.18)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-sky-500/25 dark:border-sky-300/25 bg-gradient-to-b from-[#EDF5FF] to-[#F8FAFC] dark:from-[#0E1624] dark:to-[#11151E] p-7 sm:p-8 text-left shadow-sm shadow-sky-950/[0.06] dark:shadow-none transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-500/55 dark:hover:border-sky-300/55 hover:shadow-lg hover:shadow-sky-950/[0.09] dark:hover:shadow-[0_12px_32px_-12px_rgba(125,211,252,0.22)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
               >
-                {/* Live Falling Snow Across Card */}
+                {/* Live Blizzard Snowfall Across Card */}
                 <FallingSnowOverlay density="card" />
 
-                {/* Festive Top Ribbon (Holly Red -> Warm Gold -> Pine Green) */}
+                {/* Clean Icy Frost Top Accent */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] bg-gradient-to-r from-[#B91C1C] via-[#D97706] to-[#15803D] opacity-85 transition-opacity duration-200 group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] bg-gradient-to-r from-sky-500/80 via-sky-300/55 to-transparent dark:from-sky-300/80 dark:via-sky-200/45 dark:to-transparent opacity-85 transition-opacity duration-200 group-hover:opacity-100"
                 />
 
                 {/* Background Gift Watermark */}
                 <Gift
                   aria-hidden="true"
                   strokeWidth={1.2}
-                  className="pointer-events-none select-none absolute -right-4 -bottom-5 sm:-right-5 sm:-bottom-6 h-36 w-36 sm:h-40 sm:w-40 -rotate-12 text-[#B91C1C]/[0.1] dark:text-[#EF4444]/[0.12] transition-all duration-300 group-hover:scale-105 group-hover:text-[#B91C1C]/[0.16] dark:group-hover:text-[#EF4444]/[0.18]"
+                  className="pointer-events-none select-none absolute -right-4 -bottom-5 sm:-right-5 sm:-bottom-6 h-36 w-36 sm:h-40 sm:w-40 -rotate-12 text-[#DC2626]/[0.09] dark:text-[#EF4444]/[0.11] transition-all duration-300 group-hover:scale-105 group-hover:text-[#DC2626]/[0.15] dark:group-hover:text-[#EF4444]/[0.17]"
                 />
 
                 <div className="relative z-10 max-w-md">
-                  <h2 className="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[#111C24] dark:text-[#F8FAFC]">
+                  <h2 className="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
                     {t.secretSanta.title}
                   </h2>
-                  <p className="mt-3 text-sm sm:text-[15px] text-[#425360] dark:text-[#A8B8C4] leading-relaxed">
+                  <p className="mt-3 text-sm sm:text-[15px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                     {t.secretSanta.description}
                   </p>
                 </div>
 
-                <div className="relative z-10 mt-9 pt-4 border-t border-slate-800/10 dark:border-sky-200/15 flex items-center justify-end">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B91C1C] dark:text-[#F87171] whitespace-nowrap shrink-0">
+                <div className="relative z-10 mt-9 pt-4 border-t border-slate-900/10 dark:border-sky-200/15 flex items-center justify-end">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#DC2626] dark:text-[#F87171] whitespace-nowrap shrink-0">
                     <span>{t.playGameLabel}</span>
                     <ArrowRight
                       className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
@@ -85,39 +85,39 @@ export function GamesPage({ language, theme }: GamesPageProps) {
                 </div>
               </button>
 
-              {/* 2. SLATKIŠI — Falling Sweets & Sky Theme */}
+              {/* 2. SLATKIŠI — Falling Sweets Theme */}
               <button
                 type="button"
                 onClick={() => setSelectedGame('slatkisi')}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-pink-500/22 dark:border-pink-400/25 bg-gradient-to-br from-[#FFF6F9] via-[#FFFBF2] to-[#F0F9FF] dark:from-[#1B1220] dark:via-[#151523] dark:to-[#0F1B27] p-7 sm:p-8 text-left shadow-sm shadow-pink-950/[0.04] dark:shadow-none transition-all duration-200 hover:-translate-y-0.5 hover:border-pink-500/45 dark:hover:border-pink-400/50 hover:shadow-lg hover:shadow-pink-500/[0.09] dark:hover:shadow-[0_12px_32px_-12px_rgba(236,72,153,0.22)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DB2777]"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-rose-500/22 dark:border-rose-400/25 bg-gradient-to-b from-[#FFF5F6] to-[#FFFFFF] dark:from-[#191116] dark:to-[#121115] p-7 sm:p-8 text-left shadow-sm shadow-rose-950/[0.05] dark:shadow-none transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E11D48]/50 dark:hover:border-rose-400/50 hover:shadow-lg hover:shadow-rose-900/[0.08] dark:hover:shadow-[0_12px_32px_-12px_rgba(244,63,94,0.2)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E11D48]"
               >
                 {/* Live Falling Sweets Across Card */}
                 <FallingCandyOverlay density="card" />
 
-                {/* Sweet Candy-Sky Top Ribbon */}
+                {/* Clean Rose-Crimson Top Accent */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] bg-gradient-to-r from-[#EC4899] via-[#F59E0B] to-[#0EA5E9] opacity-85 transition-opacity duration-200 group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] bg-gradient-to-r from-[#E11D48] via-[#FB7185]/55 to-transparent opacity-85 transition-opacity duration-200 group-hover:opacity-100"
                 />
 
                 {/* Background Candy Watermark */}
                 <Candy
                   aria-hidden="true"
                   strokeWidth={1.2}
-                  className="pointer-events-none select-none absolute -right-4 -bottom-5 sm:-right-5 sm:-bottom-6 h-36 w-36 sm:h-40 sm:w-40 -rotate-12 text-[#EC4899]/[0.11] dark:text-[#F472B6]/[0.13] transition-all duration-300 group-hover:scale-105 group-hover:text-[#EC4899]/[0.17] dark:group-hover:text-[#F472B6]/[0.19]"
+                  className="pointer-events-none select-none absolute -right-4 -bottom-5 sm:-right-5 sm:-bottom-6 h-36 w-36 sm:h-40 sm:w-40 -rotate-12 text-[#E11D48]/[0.09] dark:text-[#FB7185]/[0.11] transition-all duration-300 group-hover:scale-105 group-hover:text-[#E11D48]/[0.15] dark:group-hover:text-[#FB7185]/[0.17]"
                 />
 
                 <div className="relative z-10 max-w-md">
-                  <h2 className="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[#1E1421] dark:text-[#FDF8FB]">
+                  <h2 className="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[#1C1216] dark:text-[#FAF7F8]">
                     {t.candyGame.title}
                   </h2>
-                  <p className="mt-3 text-sm sm:text-[15px] text-[#574B5A] dark:text-[#B8ABB9] leading-relaxed">
+                  <p className="mt-3 text-sm sm:text-[15px] text-[#5C4B51] dark:text-[#B4A6AB] leading-relaxed">
                     {t.candyGame.description}
                   </p>
                 </div>
 
-                <div className="relative z-10 mt-9 pt-4 border-t border-pink-600/12 dark:border-pink-400/15 flex items-center justify-end">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#DB2777] dark:text-[#F472B6] whitespace-nowrap shrink-0">
+                <div className="relative z-10 mt-9 pt-4 border-t border-rose-900/10 dark:border-rose-300/15 flex items-center justify-end">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E11D48] dark:text-[#FB7185] whitespace-nowrap shrink-0">
                     <span>{t.playGameLabel}</span>
                     <ArrowRight
                       className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"

@@ -726,40 +726,40 @@ export function CandyDropGame({ language, theme }: CandyDropGameProps) {
   return (
     <section
       aria-labelledby="slatkisi-heading"
-      className="relative rounded-2xl border border-pink-500/22 dark:border-pink-400/25 bg-gradient-to-br from-[#FFF6F9] via-[#FFFBF2] to-[#F0F9FF] dark:from-[#1B1220] dark:via-[#151523] dark:to-[#0F1B27] overflow-hidden shadow-sm shadow-pink-950/[0.05] dark:shadow-[0_14px_36px_-16px_rgba(236,72,153,0.2)]"
+      className="relative rounded-2xl border border-rose-500/22 dark:border-rose-400/25 bg-gradient-to-b from-[#FFF5F6] to-[#FFFFFF] dark:from-[#191116] dark:to-[#121115] overflow-hidden shadow-sm shadow-rose-950/[0.05] dark:shadow-[0_14px_36px_-16px_rgba(244,63,94,0.18)]"
     >
       {/* Live Falling Sweets Across Card */}
       <FallingCandyOverlay density="arena" />
 
-      {/* Candy-Sky Top Ribbon (Berry Pink -> Warm Amber -> Sky Blue) */}
+      {/* Clean Rose-Crimson Top Accent */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] bg-gradient-to-r from-[#EC4899] via-[#F59E0B] to-[#0EA5E9]"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] bg-gradient-to-r from-[#E11D48] via-[#FB7185]/55 to-transparent"
       />
 
       {/* Game Header with Background Candy Watermark */}
-      <div className="relative z-10 overflow-hidden border-b border-pink-600/12 dark:border-pink-400/15 px-5 py-5 sm:px-7 sm:py-6">
+      <div className="relative z-10 overflow-hidden border-b border-rose-900/10 dark:border-rose-300/15 px-5 py-5 sm:px-7 sm:py-6">
         <Candy
           aria-hidden="true"
           strokeWidth={1.2}
-          className="pointer-events-none select-none absolute -right-4 -bottom-6 sm:-right-5 sm:-bottom-7 h-32 w-32 sm:h-40 sm:w-40 -rotate-12 text-[#EC4899]/[0.11] dark:text-[#F472B6]/[0.13]"
+          className="pointer-events-none select-none absolute -right-4 -bottom-6 sm:-right-5 sm:-bottom-7 h-32 w-32 sm:h-40 sm:w-40 -rotate-12 text-[#E11D48]/[0.09] dark:text-[#FB7185]/[0.11]"
         />
 
         <div className="relative z-10 min-w-0">
           <h2
             id="slatkisi-heading"
-            className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#1E1421] dark:text-[#FDF8FB]"
+            className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#1C1216] dark:text-[#FAF7F8]"
           >
             {tc.title}
           </h2>
-          <p className="mt-1.5 max-w-2xl text-sm text-[#574B5A] dark:text-[#B8ABB9] leading-relaxed">
+          <p className="mt-1.5 max-w-2xl text-sm text-[#5C4B51] dark:text-[#B4A6AB] leading-relaxed">
             {tc.description}
           </p>
         </div>
       </div>
 
-      {/* Candy-Sky HUD Strip & Utility Controls */}
-      <div className="relative z-10 border-b border-pink-600/10 dark:border-pink-400/12 bg-white/45 dark:bg-black/20 backdrop-blur-[1px] px-5 py-3 sm:px-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+      {/* Candy HUD Strip & Utility Controls */}
+      <div className="relative z-10 border-b border-rose-900/10 dark:border-rose-300/12 bg-white/50 dark:bg-black/20 backdrop-blur-[1px] px-5 py-3 sm:px-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm">
           <div className="flex items-baseline gap-1.5">
             <span className="text-[#71717A] dark:text-[#A1A1AA]">
@@ -816,10 +816,10 @@ export function CandyDropGame({ language, theme }: CandyDropGameProps) {
           </span>
 
           <div className="hidden sm:flex items-baseline gap-1.5">
-            <span className="text-[#574B5A]/80 dark:text-[#B8ABB9]">
+            <span className="text-[#5C4B51]/80 dark:text-[#B4A6AB]">
               {tc.bestLabel}
             </span>
-            <span className="font-mono font-semibold tabular-nums text-[#DB2777] dark:text-[#F472B6]">
+            <span className="font-mono font-semibold tabular-nums text-[#E11D48] dark:text-[#FB7185]">
               {bestHits > 0 ? bestHits : t.noRecordLabel}
             </span>
           </div>
@@ -831,7 +831,7 @@ export function CandyDropGame({ language, theme }: CandyDropGameProps) {
             <button
               type="button"
               onClick={startNewGame}
-              className="inline-flex h-8.5 items-center gap-1.5 rounded-md border border-pink-600/18 dark:border-pink-400/22 bg-white/80 dark:bg-white/[0.04] hover:border-[#DB2777]/60 dark:hover:border-[#F472B6]/60 hover:text-[#DB2777] dark:hover:text-[#F472B6] px-3 text-xs font-semibold text-[#1E1421] dark:text-[#EFE8F0] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DB2777]"
+              className="inline-flex h-8.5 items-center gap-1.5 rounded-md border border-rose-900/15 dark:border-rose-300/20 bg-white/80 dark:bg-white/[0.04] hover:border-[#E11D48]/60 dark:hover:border-[#FB7185]/60 hover:text-[#E11D48] dark:hover:text-[#FB7185] px-3 text-xs font-semibold text-[#1C1216] dark:text-[#EFE8EA] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E11D48]"
             >
               <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{tc.restartLabel}</span>
@@ -843,7 +843,7 @@ export function CandyDropGame({ language, theme }: CandyDropGameProps) {
             onClick={() => setSoundEnabled((prev) => !prev)}
             aria-label={soundEnabled ? t.soundOnAria : t.soundOffAria}
             title={soundEnabled ? t.soundOnAria : t.soundOffAria}
-            className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-md border border-pink-600/18 dark:border-pink-400/22 bg-white/80 dark:bg-white/[0.04] hover:border-[#DB2777]/60 dark:hover:border-[#F472B6]/60 text-[#1E1421] dark:text-[#EFE8F0] hover:text-[#DB2777] dark:hover:text-[#F472B6] transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DB2777]"
+            className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-md border border-rose-900/15 dark:border-rose-300/20 bg-white/80 dark:bg-white/[0.04] hover:border-[#E11D48]/60 dark:hover:border-[#FB7185]/60 text-[#1C1216] dark:text-[#EFE8EA] hover:text-[#E11D48] dark:hover:text-[#FB7185] transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E11D48]"
           >
             {soundEnabled ? (
               <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -857,7 +857,7 @@ export function CandyDropGame({ language, theme }: CandyDropGameProps) {
       {/* Dedicated Canvas Play Arena */}
       <div className="relative z-10 p-4 sm:p-7">
         <div className="mx-auto max-w-[860px]">
-          <div className="relative w-full aspect-[900/520] rounded-xl overflow-hidden border border-pink-500/22 dark:border-pink-400/22 bg-sky-100 dark:bg-[#0C1222] shadow-inner select-none">
+          <div className="relative w-full aspect-[900/520] rounded-xl overflow-hidden border border-rose-500/20 dark:border-rose-400/22 bg-sky-100 dark:bg-[#0C1222] shadow-inner select-none">
             <canvas
               ref={canvasRef}
               onPointerDown={handleCanvasPointerDown}
