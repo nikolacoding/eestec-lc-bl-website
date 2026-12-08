@@ -2,20 +2,22 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Layout } from './components/layout';
 import {
   ContactPage,
+  GamesPage,
   HomePage,
   NewsPage,
   TeamPage,
 } from './features';
 import { useHashNavigation, useLanguage, useTheme } from './hooks';
-import { Language, PageId } from './types';
+import { Language, PageId, Theme } from './types';
 
 interface PageViewProps {
   page: PageId;
   language: Language;
+  theme: Theme;
   onNavigate: (page: PageId) => void;
 }
 
-function PageView({ page, language, onNavigate }: PageViewProps) {
+function PageView({ page, language, theme, onNavigate }: PageViewProps) {
   switch (page) {
     case 'news':
       return <NewsPage language={language} />;
@@ -23,6 +25,8 @@ function PageView({ page, language, onNavigate }: PageViewProps) {
       return <TeamPage language={language} />;
     case 'contact':
       return <ContactPage language={language} />;
+    case 'games':
+      return <GamesPage language={language} theme={theme} />;
     case 'home':
     default:
       return <HomePage language={language} onNavigate={onNavigate} />;
@@ -55,6 +59,7 @@ export default function App() {
             <PageView
               page={currentPage}
               language={language}
+              theme={theme}
               onNavigate={navigate}
             />
           </motion.div>

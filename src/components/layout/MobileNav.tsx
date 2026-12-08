@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { motion } from 'motion/react';
-import { ChevronRight, Moon, Sun } from 'lucide-react';
+import { ChevronRight, Gamepad2, Moon, Sun } from 'lucide-react';
 import { EASE_OUT_EXPO } from '../../config';
 import { Language, NavItem, PageId, Theme } from '../../types';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -18,6 +18,7 @@ interface MobileNavProps {
   toDarkLabel: string;
   themeLightShort: string;
   themeDarkShort: string;
+  gamesLabel: string;
 }
 
 export function MobileNav({
@@ -33,6 +34,7 @@ export function MobileNav({
   toDarkLabel,
   themeLightShort,
   themeDarkShort,
+  gamesLabel,
 }: MobileNavProps) {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -97,6 +99,48 @@ export function MobileNav({
               </motion.button>
             );
           })}
+
+          <div
+            aria-hidden="true"
+            className="my-1 border-t border-black/8 dark:border-white/8"
+          />
+
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, x: -8 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{
+              duration: 0.2,
+              delay: items.length * 0.035,
+              ease: EASE_OUT_EXPO,
+            }}
+            onClick={() => onSelect('games')}
+            className={`group flex items-center justify-between px-3.5 py-3 text-base font-display font-semibold rounded-lg text-left transition-colors cursor-pointer ${
+              currentPage === 'games'
+                ? 'bg-[#DC2626]/10 text-[#DC2626] dark:text-[#EF4444]'
+                : 'text-[#27272A] dark:text-[#E4E4E7] hover:bg-black/[0.04] dark:hover:bg-white/[0.05]'
+            }`}
+          >
+            <span className="inline-flex items-center gap-2.5">
+              <Gamepad2
+                className={`h-[18px] w-[18px] ${
+                  currentPage === 'games'
+                    ? 'text-[#DC2626] dark:text-[#EF4444]'
+                    : 'text-[#71717A] group-hover:text-[#DC2626] dark:group-hover:text-[#EF4444]'
+                }`}
+                aria-hidden="true"
+              />
+              <span>{gamesLabel}</span>
+            </span>
+            <ChevronRight
+              className={`h-4 w-4 transition-transform duration-150 ${
+                currentPage === 'games'
+                  ? 'text-[#DC2626] dark:text-[#EF4444]'
+                  : 'text-[#71717A] group-hover:translate-x-0.5'
+              }`}
+              aria-hidden="true"
+            />
+          </motion.button>
         </div>
 
         <div className="mt-3.5 pt-3.5 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-3">

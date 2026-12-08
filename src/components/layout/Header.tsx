@@ -69,6 +69,7 @@ export function Header({
           items={navItems}
           currentPage={currentPage}
           onSelect={handleNavClick}
+          gamesLabel={t.nav.games}
         />
 
         <div className="flex items-center gap-3 shrink-0">
@@ -154,6 +155,7 @@ export function Header({
             toDarkLabel={t.header.themeToDark}
             themeLightShort={t.header.themeLightShort}
             themeDarkShort={t.header.themeDarkShort}
+            gamesLabel={t.nav.games}
           />
         )}
       </AnimatePresence>
