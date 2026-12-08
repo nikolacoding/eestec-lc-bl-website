@@ -1,3 +1,4 @@
+import { MEDIA_ASSETS } from '../../config';
 import { Theme } from '../../types';
 
 export const WORLD_W = 900;
@@ -6,6 +7,9 @@ export const GROUND_Y = 434;
 export const PLANE_BASE_Y = 80;
 
 export type CandyVariant = 'wrapper' | 'mint' | 'drop';
+export type ChildGender = 'male' | 'female';
+export type ShirtVariant = 'red' | 'white' | 'black';
+export type ShirtPrint = 'none' | 'eestec' | 'BL_CYR' | 'BL_LAT';
 
 export interface FallingCandy {
   id: number;
@@ -25,13 +29,39 @@ export interface WaitingChild {
   x: number;
   scale: number;
   spawnProgress: number;
+  gender: ChildGender;
   skinTone: string;
-  shirtColor: string;
+  shirtVariant: ShirtVariant;
+  shirtPrint: ShirtPrint;
+  hasHeart: boolean;
   hairColor: string;
-  hairStyle: 0 | 1 | 2;
   phase: number;
   state: 'WAITING' | 'CAUGHT';
   caughtTimer: number;
+}
+
+const SHIRT_HEX: Record<ShirtVariant, string> = {
+  red: '#DC2626',
+  white: '#FFFFFF',
+  black: '#18181B',
+};
+
+const shirtLogoImages: Partial<Record<'red' | 'white', HTMLImageElement>> = {};
+
+function getShirtLogoImage(variant: 'red' | 'white'): HTMLImageElement | null {
+  if (typeof window === 'undefined') return null;
+  let img = shirtLogoImages[variant];
+  if (!img) {
+    img = new Image();
+    img.src = variant === 'red' ? MEDIA_ASSETS.logoRed : MEDIA_ASSETS.logoWhite;
+    shirtLogoImages[variant] = img;
+  }
+  return img.complete && img.naturalWidth > 0 ? img : null;
+}
+
+if (typeof window !== 'undefined') {
+  getShirtLogoImage('red');
+  getShirtLogoImage('white');
 }
 
 export interface Particle {
@@ -489,6 +519,132 @@ function drawCandy(ctx: CanvasRenderingContext2D, candy: FallingCandy) {
   ctx.restore();
 }
 
+function drawTinyHeart(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  size: number,
+  color: string,
+) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  const topCurveH = size * 0.32;
+  ctx.moveTo(0, size * 0.45);
+  ctx.bezierCurveTo(
+    -size * 0.58,
+    size * 0.08,
+    -size * 0.58,
+    -size * 0.44,
+    -size * 0.24,
+    -size * 0.44,
+  );
+  ctx.bezierCurveTo(
+    -size * 0.06,
+    -size * 0.44,
+    0,
+    -size * 0.22,
+    0,
+    -topCurveH * 0.35,
+  );
+  ctx.bezierCurveTo(
+    0,
+    -size * 0.22,
+    size * 0.06,
+    -size * 0.44,
+    size * 0.24,
+    -size * 0.44,
+  );
+  ctx.bezierCurveTo(
+    size * 0.58,
+    -size * 0.44,
+    size * 0.58,
+    size * 0.08,
+    0,
+    size * 0.45,
+  );
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawShirtGraphic(
+  ctx: CanvasRenderingContext2D,
+  child: WaitingChild,
+) {
+  if (child.shirtPrint === 'none') return;
+
+  const isWhiteShirt = child.shirtVariant === 'white';
+  const inkColor = isWhiteShirt ? '#DC2626' : '#FFFFFF';
+  const chestCenterY = -31.5;
+
+  ctx.save();
+
+  if (child.shirtPrint === 'eestec') {
+    const logoImg = getShirtLogoImage(isWhiteShirt ? 'red' : 'white');
+    if (logoImg) {
+      const maxW = 28;
+      const maxH = 17;
+      const ratio = Math.min(
+        maxW / logoImg.naturalWidth,
+        maxH / logoImg.naturalHeight,
+      );
+      const drawW = logoImg.naturalWidth * ratio;
+      const drawH = logoImg.naturalHeight * ratio;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(
+        logoImg,
+        -drawW / 2,
+        chestCenterY - drawH / 2,
+        drawW,
+        drawH,
+      );
+    } else {
+      ctx.fillStyle = inkColor;
+      ctx.font =
+        '800 7.5px ui-sans-serif, system-ui, -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('eestec', 0, chestCenterY);
+    }
+    ctx.restore();
+    return;
+  }
+
+  const label = child.shirtPrint === 'BL_CYR' ? 'БЛ' : 'BL';
+  ctx.fillStyle = inkColor;
+  ctx.textBaseline = 'middle';
+
+  if (child.hasHeart) {
+    ctx.font =
+      '800 10.5px ui-sans-serif, system-ui, -apple-system, sans-serif';
+    ctx.textAlign = 'left';
+    const textW = ctx.measureText(label).width;
+    const gap = 2.4;
+    const heartSize = 7.6;
+    const totalW = textW + gap + heartSize;
+    const startX = -totalW / 2;
+
+    ctx.fillText(label, startX, chestCenterY + 0.5);
+    drawTinyHeart(
+      ctx,
+      startX + textW + gap + heartSize / 2,
+      chestCenterY,
+      heartSize,
+      inkColor,
+    );
+  } else {
+    ctx.font =
+      '800 12.5px ui-sans-serif, system-ui, -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, 0, chestCenterY + 0.5);
+  }
+
+  ctx.restore();
+}
+
 function drawChild(
   ctx: CanvasRenderingContext2D,
   child: WaitingChild,
@@ -506,6 +662,9 @@ function drawChild(
     : Math.abs(Math.sin(elapsed * 3.1 + child.phase)) * 2.5 * s;
 
   const footY = GROUND_Y + 10;
+  const headY = -67;
+  const shirtHex = SHIRT_HEX[child.shirtVariant];
+  const isWhiteShirt = child.shirtVariant === 'white';
 
   ctx.save();
   ctx.translate(child.x, footY);
@@ -519,8 +678,23 @@ function drawChild(
   ctx.translate(0, -jumpOffset);
   ctx.scale(s, s);
 
-  // Legs & little sneakers
-  ctx.strokeStyle = '#1E293B';
+  // Female long back hair layer (drawn behind shoulders and torso so shirt stays clear)
+  if (child.gender === 'female') {
+    ctx.fillStyle = child.hairColor;
+    ctx.beginPath();
+    ctx.moveTo(-21, headY - 8);
+    ctx.quadraticCurveTo(-26, headY + 12, -22, -35);
+    ctx.quadraticCurveTo(-18, -30, -12, -33);
+    ctx.lineTo(12, -33);
+    ctx.quadraticCurveTo(18, -30, 22, -35);
+    ctx.quadraticCurveTo(26, headY + 12, 21, headY - 6);
+    ctx.arc(0, headY - 2, 22, 0, Math.PI, true);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Legs (uniform build for all children)
+  ctx.strokeStyle = '#334155';
   ctx.lineWidth = 6.5;
   ctx.lineCap = 'round';
   ctx.beginPath();
@@ -537,16 +711,24 @@ function drawChild(
   ctx.ellipse(10, -2, 6, 3.5, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Eager raised waving arms!
+  // Eager raised waving arms (same build & proportions)
   const wave = Math.sin(elapsed * (isCaught ? 14 : 5.2) + child.phase) * 0.22;
-  ctx.strokeStyle = child.shirtColor;
-  ctx.lineWidth = 6.2;
   ctx.lineCap = 'round';
 
   // Left arm raised up
   ctx.save();
-  ctx.translate(-14, -40);
+  ctx.translate(-15.5, -40);
   ctx.rotate(-0.65 + wave);
+  if (isWhiteShirt) {
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.24)';
+    ctx.lineWidth = 8.0;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(-11, -15);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = shirtHex;
+  ctx.lineWidth = 6.2;
   ctx.beginPath();
   ctx.moveTo(0, 0);
   ctx.lineTo(-11, -15);
@@ -559,8 +741,18 @@ function drawChild(
 
   // Right arm raised up
   ctx.save();
-  ctx.translate(14, -40);
+  ctx.translate(15.5, -40);
   ctx.rotate(0.65 - wave);
+  if (isWhiteShirt) {
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.24)';
+    ctx.lineWidth = 8.0;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(11, -15);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = shirtHex;
+  ctx.lineWidth = 6.2;
   ctx.beginPath();
   ctx.moveTo(0, 0);
   ctx.lineTo(11, -15);
@@ -571,58 +763,71 @@ function drawChild(
   ctx.fill();
   ctx.restore();
 
-  // Torso / shirt
-  ctx.fillStyle = child.shirtColor;
+  // Torso / T-shirt (uniform build for all children)
+  ctx.fillStyle = shirtHex;
   ctx.beginPath();
-  ctx.roundRect(-15, -48, 30, 30, 10);
+  ctx.roundRect(-17, -48, 34, 30, 9);
   ctx.fill();
 
-  // Subtle white collar accent
-  ctx.fillStyle = 'rgba(255,255,255,0.65)';
+  if (isWhiteShirt) {
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.22)';
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
+  } else if (child.shirtVariant === 'black') {
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // Subtle neckline collar accent
+  ctx.fillStyle = isWhiteShirt
+    ? 'rgba(220, 38, 38, 0.18)'
+    : 'rgba(255, 255, 255, 0.24)';
   ctx.beginPath();
-  ctx.arc(0, -47, 5.5, 0, Math.PI);
+  ctx.arc(0, -47.5, 5.2, 0, Math.PI);
   ctx.fill();
+
+  // Shirt chest graphic (none, EESTEC logo, БЛ, BL + optional heart)
+  drawShirtGraphic(ctx, child);
 
   // Head (tilted upward waiting for candy)
-  const headY = -67;
   ctx.fillStyle = child.skinTone;
   ctx.beginPath();
   ctx.arc(0, headY, 21, 0, Math.PI * 2);
   ctx.fill();
 
   // Subtle cheek blush
-  ctx.fillStyle = 'rgba(244, 63, 94, 0.22)';
+  ctx.fillStyle = 'rgba(244, 63, 94, 0.2)';
   ctx.beginPath();
-  ctx.arc(-12.5, headY + 3, 4, 0, Math.PI * 2);
-  ctx.arc(12.5, headY + 3, 4, 0, Math.PI * 2);
+  ctx.arc(-12.5, headY + 3, 3.8, 0, Math.PI * 2);
+  ctx.arc(12.5, headY + 3, 3.8, 0, Math.PI * 2);
   ctx.fill();
 
-  // Hair variations behind/around upper sides of head
+  // Hair: strictly one consistent style for male and one consistent style for female
   ctx.fillStyle = child.hairColor;
-  if (child.hairStyle === 0) {
-    // Cute side-tuft hair
+  if (child.gender === 'male') {
+    // Consistent short neat male haircut
     ctx.beginPath();
-    ctx.arc(-16, headY - 10, 7, 0, Math.PI * 2);
-    ctx.arc(16, headY - 10, 7, 0, Math.PI * 2);
-    ctx.arc(0, headY - 19, 12, Math.PI, Math.PI * 2);
+    ctx.arc(0, headY - 2, 21.6, Math.PI * 1.07, Math.PI * 1.93);
+    ctx.quadraticCurveTo(13, headY - 14.5, 4, headY - 15.5);
+    ctx.quadraticCurveTo(-5, headY - 18.5, -13, headY - 14.5);
+    ctx.quadraticCurveTo(-18, headY - 13, -21, headY - 6.5);
+    ctx.closePath();
     ctx.fill();
-  } else if (child.hairStyle === 1) {
-    // Curly puffs
+
+    // Subtle neat short side-swept top tuft
     ctx.beginPath();
-    ctx.arc(-18, headY - 4, 7.5, 0, Math.PI * 2);
-    ctx.arc(18, headY - 4, 7.5, 0, Math.PI * 2);
-    ctx.arc(-12, headY - 15, 7, 0, Math.PI * 2);
-    ctx.arc(12, headY - 15, 7, 0, Math.PI * 2);
+    ctx.ellipse(-3, headY - 21.5, 7.5, 3.4, -0.18, 0, Math.PI * 2);
     ctx.fill();
   } else {
-    // Reverse baseball cap brim sticking back + little bangs
+    // Consistent female top crown + soft center-parted framing bangs
     ctx.beginPath();
-    ctx.arc(-17, headY - 8, 6.5, 0, Math.PI * 2);
-    ctx.arc(17, headY - 8, 6.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#DC2626';
-    ctx.beginPath();
-    ctx.ellipse(0, headY - 19, 13, 5, 0, Math.PI, Math.PI * 2);
+    ctx.arc(0, headY - 2, 22, Math.PI * 1.02, Math.PI * 1.98);
+    ctx.quadraticCurveTo(18, headY - 12, 11, headY - 14.5);
+    ctx.quadraticCurveTo(3, headY - 16.5, 0, headY - 19.5);
+    ctx.quadraticCurveTo(-3, headY - 16.5, -11, headY - 14.5);
+    ctx.quadraticCurveTo(-18, headY - 12, -21.8, headY - 3.5);
+    ctx.closePath();
     ctx.fill();
   }
 

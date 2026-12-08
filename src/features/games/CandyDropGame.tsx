@@ -57,9 +57,10 @@ const MIN_CHILD_SCALE = 0.56;
 const GRAVITY = 880;
 const DROP_COOLDOWN_MS = 110;
 
-const SKIN_TONES = ['#FDE2C8', '#F5CBA7', '#E6B28A', '#C68642'];
-const SHIRT_COLORS = ['#DC2626', '#2563EB', '#D97706', '#7C3AED', '#0D9488'];
-const HAIR_COLORS = ['#27272A', '#713F12', '#9A3412', '#44403C', '#CA8A04'];
+// Fair skin with a light warm tan (never stark white)
+const SKIN_TONES = ['#F5D3B8', '#F0C8A9', '#EBBF9E'] as const;
+const SHIRT_VARIANTS = ['red', 'white', 'black'] as const;
+const HAIR_COLORS = ['#27272A', '#5C3A21', '#78350F', '#92400E', '#B4833E'] as const;
 const CANDY_STYLES: Array<{
   color: string;
   accent: string;
@@ -72,6 +73,23 @@ const CANDY_STYLES: Array<{
   { color: '#8B5CF6', accent: '#DDD6FE', variant: 'wrapper' },
   { color: '#10B981', accent: '#A7F3D0', variant: 'drop' },
 ];
+
+function rollShirtDesign(): {
+  shirtPrint: WaitingChild['shirtPrint'];
+  hasHeart: boolean;
+} {
+  const roll = Math.random();
+  if (roll < 0.4) {
+    return { shirtPrint: 'none', hasHeart: false };
+  }
+  if (roll < 0.6) {
+    return { shirtPrint: 'eestec', hasHeart: false };
+  }
+  if (roll < 0.8) {
+    return { shirtPrint: 'BL_CYR', hasHeart: Math.random() < 0.5 };
+  }
+  return { shirtPrint: 'BL_LAT', hasHeart: Math.random() < 0.5 };
+}
 
 function computeDifficulty(hits: number) {
   const t = Math.min(1, Math.max(0, hits / MAX_DIFFICULTY_HITS));
@@ -209,19 +227,24 @@ export function CandyDropGame({ language, theme }: CandyDropGameProps) {
       existingXs: number[],
       scale: number,
       instantSpawn = false,
-    ): WaitingChild => ({
-      id: nextId,
-      x: pickNonOverlappingX(existingXs),
-      scale,
-      spawnProgress: instantSpawn ? 1 : 0.15,
-      skinTone: pickRandom(SKIN_TONES),
-      shirtColor: pickRandom(SHIRT_COLORS),
-      hairColor: pickRandom(HAIR_COLORS),
-      hairStyle: Math.floor(Math.random() * 3) as 0 | 1 | 2,
-      phase: Math.random() * Math.PI * 2,
-      state: 'WAITING',
-      caughtTimer: 0,
-    }),
+    ): WaitingChild => {
+      const { shirtPrint, hasHeart } = rollShirtDesign();
+      return {
+        id: nextId,
+        x: pickNonOverlappingX(existingXs),
+        scale,
+        spawnProgress: instantSpawn ? 1 : 0.15,
+        gender: Math.random() < 0.5 ? 'male' : 'female',
+        skinTone: pickRandom(SKIN_TONES),
+        shirtVariant: pickRandom(SHIRT_VARIANTS),
+        shirtPrint,
+        hasHeart,
+        hairColor: pickRandom(HAIR_COLORS),
+        phase: Math.random() * Math.PI * 2,
+        state: 'WAITING',
+        caughtTimer: 0,
+      };
+    },
     [],
   );
 
